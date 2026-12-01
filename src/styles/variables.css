@@ -1,0 +1,20 @@
+:root {
+  --bg-main: #FFFFFF;
+  --bg-secondary: #F8FAFC;
+  --bg-card: #12151C;
+
+  --color-primary: #0055FF;
+  --color-primary-dark: #0033CC;
+  --color-primary-light: #0088FF;
+
+  --text-dark: #12151C;
+  --text-muted: #475569;
+  --text-light: #FFFFFF;
+  --text-light-muted: #CBD5E1;
+
+  --radius-card: 12px;
+  --radius-btn: 8px;
+
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
