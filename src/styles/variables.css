@@ -6,6 +6,10 @@
   --color-primary: #0055FF;
   --color-primary-dark: #0033CC;
   --color-primary-light: #0088FF;
+  --color-cta-gradient-end: #0077FF;
+  --color-cta-shadow: rgba(0, 85, 255, 0.25);
+  --color-facebook: #1877F2;
+  --gradient-instagram: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
   --color-hero-gradient-end: #00A3FF;
   --hero-wave-outer: rgba(0, 85, 255, 0.08);
   --hero-wave-middle: rgba(0, 85, 255, 0.12);
@@ -13,8 +17,32 @@
 
   --text-dark: #12151C;
   --text-muted: #475569;
+  --text-subtle: #64748B;
   --text-light: #FFFFFF;
   --text-light-muted: #CBD5E1;
+  --border-subtle: #E2E8F0;
+  --border-hover: #BFDBFE;
+  --border-divider: #F1F5F9;
+  --bg-primary-hover: #EFF6FF;
+  --shadow-card: 0 2px 8px rgba(18, 21, 28, 0.04);
+  --shadow-card-hover: 0 12px 28px rgba(0, 85, 255, 0.08);
+
+  --services-bg-start: #0D0F12;
+  --services-bg-end: #12151C;
+  --services-shadow-top: 0 -24px 48px rgba(15, 23, 42, 0.28);
+  --services-border-top: rgba(0, 85, 255, 0.25);
+  --services-eyebrow: #38BDF8;
+  --services-description: #94A3B8;
+  --service-card-bg: rgba(24, 28, 38, 0.85);
+  --service-card-bg-hover: #1B2230;
+  --service-card-border: rgba(0, 85, 255, 0.28);
+  --service-card-border-hover: #0066FF;
+  --service-card-hover-shadow: 0 12px 32px rgba(0, 85, 255, 0.22), inset 0 0 0 1px rgba(0, 119, 255, 0.2);
+  --service-icon-bg: rgba(0, 85, 255, 0.14);
+  --service-icon-border: rgba(0, 119, 255, 0.3);
+  --service-icon-color: #38BDF8;
+  --service-icon-hover-shadow: 0 6px 18px rgba(0, 85, 255, 0.45);
+  --service-card-divider: rgba(255, 255, 255, 0.08);
 
   --radius-card: 12px;
   --radius-btn: 8px;

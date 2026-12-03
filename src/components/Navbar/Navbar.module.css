@@ -197,15 +197,16 @@
 }
 
 .socialLink {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  flex: 0 0 38px;
-  place-items: center;
-  border-radius: 50%;
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
   background-color: var(--bg-secondary);
   color: var(--color-primary);
-  transition: background-color 160ms ease, color 160ms ease;
+  transition: all 0.25s ease;
 }
 
 .socialLink svg {
@@ -213,9 +214,23 @@
   height: 1.125rem;
 }
 
-.socialLink:hover {
-  background-color: var(--color-primary);
+.facebook:hover,
+.instagram:hover,
+.tiktok:hover {
   color: var(--text-light);
+  transform: translateY(-2px);
+}
+
+.facebook:hover {
+  background: var(--color-facebook);
+}
+
+.instagram:hover {
+  background: var(--gradient-instagram);
+}
+
+.tiktok:hover {
+  background: var(--bg-card);
 }
 
 @media (min-width: 48rem) {

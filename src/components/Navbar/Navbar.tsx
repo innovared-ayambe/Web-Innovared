@@ -16,10 +16,11 @@ const serviceLinks = [
   { label: 'Diseño Web', href: '#diseno-web' },
 ];
 
-const socialLinks: { label: string; href: string; icon: ReactNode }[] = [
+const socialLinks: { label: string; href: string; className: string; icon: ReactNode }[] = [
   {
     label: 'Instagram',
     href: 'https://www.instagram.com/',
+    className: styles.instagram,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
         <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
@@ -31,6 +32,7 @@ const socialLinks: { label: string; href: string; icon: ReactNode }[] = [
   {
     label: 'TikTok',
     href: 'https://www.tiktok.com/',
+    className: styles.tiktok,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
         <path d="M14 4v10.2a4 4 0 1 1-3.2-3.9" />
@@ -41,6 +43,7 @@ const socialLinks: { label: string; href: string; icon: ReactNode }[] = [
   {
     label: 'Facebook',
     href: 'https://www.facebook.com/',
+    className: styles.facebook,
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor">
         <path d="M13.3 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.8-.1-1.6-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.2H7.1V13h2.8v8h3.4Z" />
@@ -52,9 +55,9 @@ const socialLinks: { label: string; href: string; icon: ReactNode }[] = [
 function SocialLinks({ className }: { className: string }) {
   return (
     <div className={className} role="group" aria-label="Redes sociales">
-      {socialLinks.map(({ label, href, icon }) => (
+      {socialLinks.map(({ label, href, className: networkClass, icon }) => (
         <a
-          className={styles.socialLink}
+          className={`${styles.socialLink} ${networkClass}`}
           key={label}
           href={href}
           target="_blank"
