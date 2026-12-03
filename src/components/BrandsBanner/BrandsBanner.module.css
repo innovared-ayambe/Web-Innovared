@@ -1,0 +1,51 @@
+.banner {
+  padding: clamp(2.5rem, 6vw, 4rem) 0;
+  background-color: var(--bg-main);
+}
+
+.container {
+  width: min(100% - 2rem, 75rem);
+  margin: 0 auto;
+}
+
+.title {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.brandList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brand {
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  transition: color 160ms ease;
+}
+
+.brand:hover {
+  color: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand {
+    transition: none;
+  }
+}

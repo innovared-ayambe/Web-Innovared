@@ -1,0 +1,147 @@
+.footer {
+  padding: clamp(2.75rem, 6vw, 4.5rem) 0 1.25rem;
+  border-top: 3px solid var(--color-primary);
+  background-color: var(--bg-card);
+  color: var(--text-light);
+}
+
+.container {
+  display: grid;
+  width: min(100% - 2rem, 75rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  margin: 0 auto;
+}
+
+.brandColumn,
+.column {
+  min-width: 0;
+}
+
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-btn);
+}
+
+.logoLink:focus-visible,
+.link:focus-visible,
+.contactLink:focus-visible,
+.socialLink:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 3px;
+}
+
+.logo {
+  width: auto;
+  max-width: 10rem;
+  height: 3.5rem;
+  object-fit: contain;
+  
+}
+
+.description,
+.contactText {
+  max-width: 19rem;
+  margin: 1rem 0 0;
+  color: var(--text-light-muted);
+}
+
+.heading {
+  margin: 0 0 1rem;
+  color: var(--text-light);
+  font-size: 1rem;
+}
+
+.linkList {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  color: var(--text-light-muted);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.link:hover,
+.contactLink:hover {
+  color: var(--color-primary-light);
+}
+
+.contactText {
+  margin-top: 0;
+}
+
+.contactLink {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--text-light);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.socialLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.socialLink {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid var(--text-light-muted);
+  border-radius: 50%;
+  color: var(--text-light);
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.socialLink svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.socialLink:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--text-light);
+}
+
+.copyright {
+  width: min(100% - 2rem, 75rem);
+  margin: 2.5rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--text-muted);
+  color: var(--text-light-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+@media (min-width: 40rem) {
+  .container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .container {
+    grid-template-columns: 1.25fr 0.8fr 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .contactLink,
+  .socialLink {
+    transition: none;
+  }
+}

@@ -1,0 +1,216 @@
+.hero {
+  overflow-y: clip;
+  background-color: var(--bg-main);
+}
+
+.container {
+  display: grid;
+  width: min(100% - 2rem, 75rem);
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 auto;
+  padding-top: clamp(3.5rem, 9vw, 6.5rem);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 2rem;
+}
+
+.title {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: clamp(2.75rem, 8vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.highlight {
+  display: inline-block;
+  padding-right: 0.12em;
+  padding-bottom: 0.15em;
+  margin-bottom: -0.15em;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-hero-gradient-end) 100%
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tagline {
+  margin: 1.5rem 0 0;
+  padding-left: 0.9rem;
+  border-left: 4px solid var(--color-primary);
+  font-size: clamp(0.75rem, 1.6vw, 0.9rem);
+  line-height: 1.6;
+}
+
+.taglineText {
+  display: inline-block;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #0f172a 0%, #0038b8 50%, #0066ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.description {
+  max-width: 38rem;
+  margin: 1.25rem 0 0;
+  color: var(--text-muted);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.75;
+}
+
+.cta {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1.75rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  color: var(--text-light);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.055em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.ctaIcon,
+.ctaArrow {
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.ctaArrow {
+  transition: transform 0.25s ease;
+}
+
+.cta:hover {
+  background-color: var(--color-primary-dark);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--color-primary) 32%, transparent);
+  transform: translateY(-3px);
+}
+
+.cta:hover .ctaArrow {
+  transform: translateX(4px);
+}
+
+.cta:focus-visible {
+  outline: 3px solid var(--color-primary-light);
+  outline-offset: 4px;
+}
+
+.visual {
+  position: relative;
+  display: flex;
+  min-height: 18rem;
+  align-items: flex-end;
+  justify-content: flex-end;
+  overflow: visible;
+}
+
+.waves {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  display: grid;
+  width: min(460px, 130%);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(0, 85, 255, 0.24) 0%,
+    rgba(0, 163, 255, 0.15) 38%,
+    rgba(0, 85, 255, 0.05) 58%,
+    transparent 72%
+  );
+  overflow: visible;
+  place-items: center;
+}
+
+.outerWave,
+.middleWave,
+.innerWave {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(1.25rem);
+}
+
+.outerWave {
+  width: min(95%, 29rem);
+  background: radial-gradient(
+    circle,
+    rgba(0, 85, 255, 0.22) 0%,
+    rgba(0, 163, 255, 0.08) 45%,
+    transparent 72%
+  );
+}
+
+.middleWave {
+  width: min(72%, 22rem);
+  background: radial-gradient(circle, var(--hero-wave-middle) 0%, transparent 72%);
+}
+
+.innerWave {
+  width: min(48%, 15rem);
+  background: radial-gradient(circle, var(--hero-wave-inner) 0%, transparent 72%);
+}
+
+.person {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 28rem);
+  max-height: 31rem;
+  object-fit: contain;
+  object-position: bottom right;
+}
+
+@media (min-width: 48rem) {
+  .container {
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: stretch;
+  }
+
+  .content {
+    align-self: center;
+    padding: 0 1.5rem 3.5rem 0;
+  }
+
+  .title {
+    font-size: clamp(2.75rem, 4.3vw, 3.6rem);
+  }
+
+  .visual {
+    min-height: 34rem;
+  }
+
+  .person {
+    width: 100%;
+    max-height: 36rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta,
+  .ctaArrow {
+    transition: none;
+  }
+}

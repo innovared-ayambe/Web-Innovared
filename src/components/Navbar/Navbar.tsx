@@ -14,7 +14,6 @@ const serviceLinks = [
   { label: 'Redes', href: '#redes' },
   { label: 'Servicio Técnico', href: '#servicio-tecnico' },
   { label: 'Diseño Web', href: '#diseno-web' },
-  { label: 'Correos Corporativos', href: '#correos-corporativos' },
 ];
 
 const socialLinks: { label: string; href: string; icon: ReactNode }[] = [

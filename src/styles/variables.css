@@ -6,6 +6,10 @@
   --color-primary: #0055FF;
   --color-primary-dark: #0033CC;
   --color-primary-light: #0088FF;
+  --color-hero-gradient-end: #00A3FF;
+  --hero-wave-outer: rgba(0, 85, 255, 0.08);
+  --hero-wave-middle: rgba(0, 85, 255, 0.12);
+  --hero-wave-inner: rgba(0, 85, 255, 0.16);
 
   --text-dark: #12151C;
   --text-muted: #475569;
