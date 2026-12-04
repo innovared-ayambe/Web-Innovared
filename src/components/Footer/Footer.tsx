@@ -1,17 +1,17 @@
 import styles from './Footer.module.css';
 
 const navigationLinks = [
-  { label: 'Inicio', href: '#inicio' },
-  { label: 'Nosotros', href: '#nosotros' },
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Contacto', href: '#contacto' },
+  { label: 'Inicio', href: '/#inicio' },
+  { label: 'Nosotros', href: '/nosotros' },
+  { label: 'Servicios', href: '/#servicios' },
+  { label: 'Contacto', href: '/#contacto' },
 ];
 
 const serviceLinks = [
-  { label: 'Instalaciones', href: '#instalaciones' },
-  { label: 'Redes', href: '#redes' },
-  { label: 'Servicio Técnico', href: '#servicio-tecnico' },
-  { label: 'Diseño Web', href: '#diseno-web' },
+  { label: 'Instalaciones', href: '/instalaciones' },
+  { label: 'Redes', href: '/#redes' },
+  { label: 'Servicio Técnico', href: '/#servicio-tecnico' },
+  { label: 'Diseño Web', href: '/#diseno-web' },
 ];
 
 const socialLinks = [
@@ -52,7 +52,7 @@ export function Footer() {
     <footer className={styles.footer} id="footer">
       <div className={styles.container}>
         <section className={styles.brandColumn} aria-label="Acerca de Innova Red">
-          <a className={styles.logoLink} href="#inicio" aria-label="Innova Red, ir al inicio">
+          <a className={styles.logoLink} href="/#inicio" aria-label="Innova Red, ir al inicio">
             <img className={styles.logo} src="/logo-innovared.svg" alt="Innova Red" />
           </a>
           <p className={styles.description}>
@@ -91,7 +91,7 @@ export function Footer() {
             Contacto
           </h2>
           <p className={styles.contactText}>¿Necesitas asesoría para tu próximo proyecto?</p>
-          <a className={styles.contactLink} href="#contacto">
+          <a className={styles.contactLink} href="/#contacto">
             Conversemos
           </a>
           <div className={styles.socialLinks} role="group" aria-label="Redes sociales">

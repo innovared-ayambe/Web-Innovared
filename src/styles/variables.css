@@ -6,6 +6,8 @@
   --color-primary: #0055FF;
   --color-primary-dark: #0033CC;
   --color-primary-light: #0088FF;
+  --color-electric-bright: #0066FF;
+  --color-sky: #38BDF8;
   --color-cta-gradient-end: #0077FF;
   --color-cta-shadow: rgba(0, 85, 255, 0.25);
   --color-facebook: #1877F2;
@@ -17,6 +19,7 @@
 
   --text-dark: #12151C;
   --text-muted: #475569;
+  --text-info: #334155;
   --text-subtle: #64748B;
   --text-light: #FFFFFF;
   --text-light-muted: #CBD5E1;
@@ -26,9 +29,15 @@
   --bg-primary-hover: #EFF6FF;
   --shadow-card: 0 2px 8px rgba(18, 21, 28, 0.04);
   --shadow-card-hover: 0 12px 28px rgba(0, 85, 255, 0.08);
+  --shadow-location-card: 0 10px 25px rgba(18, 21, 28, 0.04);
+  --shadow-location-map: 0 12px 30px rgba(18, 21, 28, 0.06);
 
   --services-bg-start: #0D0F12;
   --services-bg-end: #12151C;
+  --about-visual-bg: rgba(24, 28, 38, 0.75);
+  --about-visual-border: rgba(0, 85, 255, 0.3);
+  --shadow-about-visual: 0 24px 70px rgba(18, 21, 28, 0.18);
+  --shadow-about-badge: 0 8px 22px rgba(18, 21, 28, 0.2);
   --services-shadow-top: 0 -24px 48px rgba(15, 23, 42, 0.28);
   --services-border-top: rgba(0, 85, 255, 0.25);
   --services-eyebrow: #38BDF8;
@@ -43,6 +52,15 @@
   --service-icon-color: #38BDF8;
   --service-icon-hover-shadow: 0 6px 18px rgba(0, 85, 255, 0.45);
   --service-card-divider: rgba(255, 255, 255, 0.08);
+  --installations-card-border: rgba(0, 85, 255, 0.35);
+  --installations-card-shadow: 0 18px 40px rgba(18, 21, 28, 0.14);
+  --installations-card-gradient-end: #161B26;
+  --installations-icon-bg: rgba(0, 85, 255, 0.2);
+  --installations-icon-border: rgba(0, 85, 255, 0.28);
+  --installations-pill-bg: rgba(255, 255, 255, 0.08);
+  --installations-pill-border: rgba(255, 255, 255, 0.12);
+
+  --corporate-image-shadow: 0 16px 36px rgba(18, 21, 28, 0.08);
 
   --radius-card: 12px;
   --radius-btn: 8px;

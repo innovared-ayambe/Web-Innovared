@@ -2,19 +2,25 @@ import { useState, type ReactNode } from 'react';
 import styles from './Navbar.module.css';
 
 const navigationLinks = [
-  { type: 'link', label: 'INICIO', href: '#inicio', active: true },
-  { type: 'link', label: 'NOSOTROS', href: '#nosotros', active: false },
+  { type: 'link', label: 'INICIO', href: '/#inicio' },
+  { type: 'link', label: 'NOSOTROS', href: '/nosotros' },
   { type: 'services', label: 'SERVICIOS' },
-  { type: 'link', label: 'CATÁLOGO', href: '#catalogo', active: false },
-  { type: 'link', label: 'CONTACTO', href: '#contacto', active: false },
+  { type: 'link', label: 'CATÁLOGO', href: '/#catalogo' },
+  { type: 'link', label: 'CONTACTO', href: '/#contacto' },
 ] as const;
 
 const serviceLinks = [
-  { label: 'Instalaciones', href: '#instalaciones' },
-  { label: 'Redes', href: '#redes' },
-  { label: 'Servicio Técnico', href: '#servicio-tecnico' },
-  { label: 'Diseño Web', href: '#diseno-web' },
+  { label: 'Instalaciones', href: '/instalaciones' },
+  { label: 'Redes', href: '/#redes' },
+  { label: 'Servicio Técnico', href: '/#servicio-tecnico' },
+  { label: 'Diseño Web', href: '/#diseno-web' },
 ];
+
+function isNavigationLinkActive(href: string, currentPath: string) {
+  return (href === '/nosotros' && currentPath === '/nosotros')
+    || (href === '/instalaciones' && currentPath === '/instalaciones')
+    || (href === '/#inicio' && currentPath === '/');
+}
 
 const socialLinks: { label: string; href: string; className: string; icon: ReactNode }[] = [
   {
@@ -74,11 +80,12 @@ function SocialLinks({ className }: { className: string }) {
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
 
   return (
     <header className={styles.navbar}>
       <div className={styles.container}>
-        <a className={styles.logo} href="#inicio" aria-label="Innova Red, ir al inicio">
+        <a className={styles.logo} href="/#inicio" aria-label="Innova Red, ir al inicio">
           <img src="/logo-innovared.svg" alt="Innova Red" />
         </a>
 
@@ -136,8 +143,13 @@ export function Navbar() {
                     {serviceLinks.map(({ label, href }) => (
                       <li key={href}>
                         <a
-                          className={styles.submenuLink}
+                          className={`${styles.submenuLink} ${
+                            isNavigationLinkActive(href, currentPath) ? styles.activeLink : ''
+                          }`}
                           href={href}
+                          aria-current={
+                            isNavigationLinkActive(href, currentPath) ? 'page' : undefined
+                          }
                           onClick={() => {
                             setIsServicesOpen(false);
                             setIsMenuOpen(false);
@@ -152,9 +164,13 @@ export function Navbar() {
               ) : (
                 <li key={item.href}>
                   <a
-                    className={`${styles.link} ${item.active ? styles.activeLink : ''}`}
+                    className={`${styles.link} ${
+                      isNavigationLinkActive(item.href, currentPath) ? styles.activeLink : ''
+                    }`}
                     href={item.href}
-                    aria-current={item.active ? 'page' : undefined}
+                    aria-current={
+                      isNavigationLinkActive(item.href, currentPath) ? 'page' : undefined
+                    }
                     onClick={() => {
                       setIsMenuOpen(false);
                       setIsServicesOpen(false);

@@ -1,0 +1,108 @@
+.locationSection {
+  padding: clamp(3rem, 7vw, 5rem) 0;
+  background-color: var(--bg-secondary);
+  scroll-margin-top: 5rem;
+}
+
+.container {
+  display: grid;
+  width: min(100% - 2rem, 75rem);
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin: 0 auto;
+}
+
+.details {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.title {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.description {
+  margin: 1rem 0 1.5rem;
+  color: var(--text-muted);
+}
+
+.infoCard {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  background-color: var(--bg-main);
+  box-shadow: var(--shadow-location-card);
+}
+
+.infoItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: 0 0 3rem;
+  place-items: center;
+  border-radius: var(--radius-btn);
+  background-color: var(--bg-primary-hover);
+  color: var(--color-primary);
+}
+
+.icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.infoTitle {
+  margin: 0 0 0.25rem;
+  color: var(--text-dark);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.infoText {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.mapWrapper {
+  min-width: 0;
+  min-height: 360px;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  background-color: var(--bg-main);
+  box-shadow: var(--shadow-location-map);
+}
+
+.mapWrapper iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+}
+
+@media (min-width: 48rem) {
+  .container {
+    grid-template-columns: 1fr 1.25fr;
+    gap: 3rem;
+    align-items: stretch;
+  }
+}
