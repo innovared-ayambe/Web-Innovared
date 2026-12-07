@@ -9,7 +9,7 @@ const navigationLinks = [
 
 const serviceLinks = [
   { label: 'Instalaciones', href: '/instalaciones' },
-  { label: 'Redes', href: '/#redes' },
+  { label: 'Redes', href: '/redes' },
   { label: 'Servicio Técnico', href: '/#servicio-tecnico' },
   { label: 'Diseño Web', href: '/#diseno-web' },
 ];

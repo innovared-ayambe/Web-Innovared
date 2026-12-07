@@ -11,7 +11,7 @@ const navigationLinks = [
 
 const serviceLinks = [
   { label: 'Instalaciones', href: '/instalaciones' },
-  { label: 'Redes', href: '/#redes' },
+  { label: 'Redes', href: '/redes' },
   { label: 'Servicio Técnico', href: '/#servicio-tecnico' },
   { label: 'Diseño Web', href: '/#diseno-web' },
 ];
@@ -19,6 +19,7 @@ const serviceLinks = [
 function isNavigationLinkActive(href: string, currentPath: string) {
   return (href === '/nosotros' && currentPath === '/nosotros')
     || (href === '/instalaciones' && currentPath === '/instalaciones')
+    || (href === '/redes' && currentPath === '/redes')
     || (href === '/#inicio' && currentPath === '/');
 }
 

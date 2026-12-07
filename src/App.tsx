@@ -8,6 +8,7 @@ import { Footer } from './components/Footer/Footer';
 import { FloatingContact } from './components/FloatingContact/FloatingContact';
 import { About } from './pages/About/About';
 import { Installations } from './pages/Installations/Installations';
+import { Networks } from './pages/Networks/Networks';
 import styles from './App.module.css';
 
 function App() {
@@ -21,6 +22,8 @@ function App() {
           <About />
         ) : currentPath === '/instalaciones' ? (
           <Installations />
+        ) : currentPath === '/redes' ? (
+          <Networks />
         ) : (
           <>
             <Hero />
