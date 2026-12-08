@@ -12,7 +12,7 @@ const navigationLinks = [
 const serviceLinks = [
   { label: 'Instalaciones', href: '/instalaciones' },
   { label: 'Redes', href: '/redes' },
-  { label: 'Servicio Técnico', href: '/#servicio-tecnico' },
+  { label: 'Servicio Técnico', href: '/servicio-tecnico' },
   { label: 'Diseño Web', href: '/#diseno-web' },
 ];
 
@@ -20,14 +20,22 @@ function isNavigationLinkActive(href: string, currentPath: string) {
   return (href === '/nosotros' && currentPath === '/nosotros')
     || (href === '/instalaciones' && currentPath === '/instalaciones')
     || (href === '/redes' && currentPath === '/redes')
+    || (href === '/servicio-tecnico' && currentPath === '/servicio-tecnico')
     || (href === '/#inicio' && currentPath === '/');
 }
 
-const socialLinks: { label: string; href: string; className: string; icon: ReactNode }[] = [
+const socialLinks: {
+  label: string;
+  href: string;
+  className: string;
+  icon: ReactNode;
+  comingSoon?: boolean;
+}[] = [
   {
     label: 'Instagram',
-    href: 'https://www.instagram.com/',
+    href: '#instagram',
     className: styles.instagram,
+    comingSoon: true,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
         <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
@@ -38,7 +46,7 @@ const socialLinks: { label: string; href: string; className: string; icon: React
   },
   {
     label: 'TikTok',
-    href: 'https://www.tiktok.com/',
+    href: 'https://www.tiktok.com/@InnovaRedCayambe',
     className: styles.tiktok,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -49,7 +57,7 @@ const socialLinks: { label: string; href: string; className: string; icon: React
   },
   {
     label: 'Facebook',
-    href: 'https://www.facebook.com/',
+    href: 'https://www.facebook.com/innovared.cayambe',
     className: styles.facebook,
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor">
@@ -62,14 +70,15 @@ const socialLinks: { label: string; href: string; className: string; icon: React
 function SocialLinks({ className }: { className: string }) {
   return (
     <div className={className} role="group" aria-label="Redes sociales">
-      {socialLinks.map(({ label, href, className: networkClass, icon }) => (
+      {socialLinks.map(({ label, href, className: networkClass, icon, comingSoon }) => (
         <a
           className={`${styles.socialLink} ${networkClass}`}
           key={label}
           href={href}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={label}
+          onClick={comingSoon ? (event) => event.preventDefault() : undefined}
+          target={comingSoon ? undefined : '_blank'}
+          rel={comingSoon ? undefined : 'noopener noreferrer'}
+          aria-label={comingSoon ? `${label} (próximamente)` : label}
         >
           {icon}
         </a>

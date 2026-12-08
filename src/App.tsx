@@ -9,6 +9,7 @@ import { FloatingContact } from './components/FloatingContact/FloatingContact';
 import { About } from './pages/About/About';
 import { Installations } from './pages/Installations/Installations';
 import { Networks } from './pages/Networks/Networks';
+import { TechSupport } from './pages/TechSupport/TechSupport';
 import styles from './App.module.css';
 
 function App() {
@@ -24,6 +25,8 @@ function App() {
           <Installations />
         ) : currentPath === '/redes' ? (
           <Networks />
+        ) : currentPath === '/servicio-tecnico' ? (
+          <TechSupport />
         ) : (
           <>
             <Hero />

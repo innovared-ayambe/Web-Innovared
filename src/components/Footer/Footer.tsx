@@ -10,14 +10,15 @@ const navigationLinks = [
 const serviceLinks = [
   { label: 'Instalaciones', href: '/instalaciones' },
   { label: 'Redes', href: '/redes' },
-  { label: 'Servicio Técnico', href: '/#servicio-tecnico' },
+  { label: 'Servicio Técnico', href: '/servicio-tecnico' },
   { label: 'Diseño Web', href: '/#diseno-web' },
 ];
 
 const socialLinks = [
   {
     label: 'Instagram',
-    href: 'https://www.instagram.com/',
+    href: '#instagram',
+    comingSoon: true,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
         <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
@@ -28,7 +29,7 @@ const socialLinks = [
   },
   {
     label: 'TikTok',
-    href: 'https://www.tiktok.com/',
+    href: 'https://www.tiktok.com/@InnovaRedCayambe',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
         <path d="M14 4v10.2a4 4 0 1 1-3.2-3.9" />
@@ -38,7 +39,7 @@ const socialLinks = [
   },
   {
     label: 'Facebook',
-    href: 'https://www.facebook.com/',
+    href: 'https://www.facebook.com/innovared.cayambe',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor">
         <path d="M13.3 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.8-.1-1.6-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.2H7.1V13h2.8v8h3.4Z" />
@@ -95,14 +96,15 @@ export function Footer() {
             Conversemos
           </a>
           <div className={styles.socialLinks} role="group" aria-label="Redes sociales">
-            {socialLinks.map(({ label, href, icon }) => (
+            {socialLinks.map(({ label, href, icon, comingSoon }) => (
               <a
                 className={styles.socialLink}
                 key={label}
                 href={href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={label}
+                onClick={comingSoon ? (event) => event.preventDefault() : undefined}
+                target={comingSoon ? undefined : '_blank'}
+                rel={comingSoon ? undefined : 'noopener noreferrer'}
+                aria-label={comingSoon ? `${label} (próximamente)` : label}
               >
                 {icon}
               </a>

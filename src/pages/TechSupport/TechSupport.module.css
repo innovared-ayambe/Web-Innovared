@@ -1,0 +1,550 @@
+.hero {
+  display: flex;
+  min-height: calc(100vh - 76px);
+  align-items: center;
+  padding: 1.5rem 0 2rem;
+  background: var(--bg-main);
+}
+
+.heroContainer,
+.solutionsContainer,
+.diagnosisContainer {
+  width: min(100% - 2rem, 75rem);
+  margin: 0 auto;
+}
+
+.heroContainer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+  align-items: center;
+  gap: 3rem;
+}
+
+.heroContent {
+  min-width: 0;
+}
+
+.heroBadge {
+  display: inline-flex;
+  max-width: 100%;
+  margin: 0 0 0.75rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border-hover);
+  border-radius: 999px;
+  background: var(--bg-primary-hover);
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  line-height: 1.4;
+}
+
+.heroTitle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08em;
+  margin: 0 0 0.85rem;
+  color: var(--text-dark);
+  font-family: var(--font-heading);
+  font-size: clamp(2.35rem, 4.2vw, 3.65rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.titleHighlight {
+  display: inline-block;
+  width: fit-content;
+  padding-bottom: 0.12em;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  background-clip: text;
+  color: transparent;
+}
+
+.heroDescription {
+  max-width: 42rem;
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.coverageNote {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1.1rem;
+  border-left: 3.5px solid var(--color-primary);
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  background: var(--bg-secondary);
+  color: var(--text-info);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.primaryCta,
+.secondaryCta {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: box-shadow 180ms ease, transform 180ms ease, background-color 180ms ease;
+}
+
+.primaryCta {
+  background: linear-gradient(100deg, var(--color-primary) 0%, var(--color-cta-gradient-end) 100%);
+  box-shadow: 0 8px 20px var(--color-cta-shadow);
+  color: var(--text-light);
+}
+
+.primaryCta:hover {
+  box-shadow: 0 12px 26px var(--color-cta-shadow);
+  transform: translateY(-2px);
+}
+
+.primaryCta svg,
+.serviceLink svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.secondaryCta {
+  border: 1.5px solid var(--text-light-muted);
+  background: var(--bg-main);
+  color: var(--text-dark);
+}
+
+.secondaryCta:hover {
+  border-color: var(--color-primary);
+  background: var(--bg-primary-hover);
+  transform: translateY(-2px);
+}
+
+.primaryCta:focus-visible,
+.secondaryCta:focus-visible,
+.serviceLink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.technicalCard {
+  min-width: 0;
+  padding: 2rem;
+  border: 1px solid var(--installations-card-border);
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    var(--services-bg-start) 0%,
+    var(--installations-card-gradient-end) 100%
+  );
+  box-shadow: var(--installations-card-shadow);
+  color: var(--text-light);
+}
+
+.technicalIcon {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border: 1px solid var(--installations-icon-border);
+  border-radius: 14px;
+  background: var(--installations-icon-bg);
+  color: var(--color-sky);
+}
+
+.technicalIcon svg {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.technicalLabel {
+  margin: 1.25rem 0 0;
+  color: var(--color-sky);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.technicalCard h2 {
+  margin: 0.6rem 0 0;
+  color: var(--text-light);
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 2.5vw, 1.8rem);
+  line-height: 1.25;
+}
+
+.technicalDescription {
+  margin: 0.75rem 0 0;
+  color: var(--text-light-muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.coveragePills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.5rem;
+}
+
+.coveragePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--installations-pill-border);
+  border-radius: 999px;
+  background: var(--installations-pill-bg);
+  color: var(--text-light-muted);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.coveragePill svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: 0 0 auto;
+  color: var(--color-sky);
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.solutions {
+  padding: clamp(3rem, 5vw, 4.25rem) 0;
+  background: linear-gradient(145deg, var(--services-bg-start) 0%, var(--services-bg-end) 100%);
+}
+
+.sectionHeader {
+  max-width: 45rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sectionEyebrow,
+.lightEyebrow {
+  margin: 0;
+  color: var(--color-sky);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.darkSectionTitle {
+  margin: 0.7rem 0 0;
+  color: var(--text-light);
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3.5vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.solutionsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.solutionCard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid var(--service-card-border);
+  border-radius: 16px;
+  background: var(--installations-card-gradient-end);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.solutionCard:hover {
+  border-color: var(--service-card-border-hover);
+  box-shadow: var(--service-card-hover-shadow);
+  transform: translateY(-4px);
+}
+
+.solutionIcon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid var(--service-icon-border);
+  border-radius: 12px;
+  background: var(--service-icon-bg);
+  color: var(--service-icon-color);
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.solutionIcon svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.solutionCard:hover .solutionIcon {
+  background: var(--color-electric-bright);
+  box-shadow: var(--service-icon-hover-shadow);
+  color: var(--text-light);
+}
+
+.solutionCard h3 {
+  margin: 1rem 0 0;
+  color: var(--text-light);
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  line-height: 1.4;
+}
+
+.solutionDescription {
+  min-height: 4.6rem;
+  margin: 0.65rem 0 0;
+  color: var(--text-light-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.checkList {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.8rem 0 0;
+  padding: 0.85rem 0 0;
+  border-top: 1px solid var(--service-card-divider);
+  color: var(--text-light-muted);
+  font-size: 0.82rem;
+  list-style: none;
+}
+
+.checkList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.checkList svg,
+.guaranteeCard svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 auto;
+  stroke: var(--color-primary-light);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.serviceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 1.15rem;
+  color: var(--color-primary-light);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.serviceLink:hover {
+  color: var(--text-light);
+}
+
+.serviceLink span {
+  margin-left: auto;
+  font-size: 1.15rem;
+}
+
+.diagnosis {
+  padding: clamp(2.5rem, 4vw, 3.5rem) 0;
+  background: var(--bg-secondary);
+}
+
+.diagnosisCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.diagnosisCard {
+  padding: 1.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-main);
+  box-shadow: var(--shadow-card);
+}
+
+.lightEyebrow {
+  color: var(--color-primary);
+  font-size: 0.7rem;
+}
+
+.diagnosisCard h2 {
+  margin: 0.55rem 0 0;
+  color: var(--text-dark);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.diagnosisCard > p:last-child {
+  margin: 0.65rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.guarantees {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.guaranteeCard {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-main);
+  color: var(--text-dark);
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.guaranteeCard svg {
+  color: var(--color-primary);
+  stroke: currentColor;
+}
+
+.equipmentTypes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.equipmentPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--bg-main);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+.equipmentPill svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: 0 0 auto;
+  stroke: var(--color-primary);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+@media (max-width: 58rem) {
+  .heroContainer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .heroContent {
+    max-width: 48rem;
+  }
+
+  .technicalCard {
+    width: min(100%, 40rem);
+    justify-self: center;
+  }
+
+  .solutionsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .solutionDescription {
+    min-height: 0;
+  }
+
+  .guarantees {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 38rem) {
+  .hero {
+    min-height: 0;
+    padding: 1.5rem 0 2rem;
+  }
+
+  .heroBadge {
+    font-size: 0.66rem;
+  }
+
+  .heroTitle {
+    font-size: clamp(2.15rem, 10.5vw, 3.1rem);
+  }
+
+  .heroActions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .primaryCta,
+  .secondaryCta {
+    width: 100%;
+  }
+
+  .technicalCard {
+    padding: 1.5rem;
+  }
+
+  .solutionsGrid,
+  .diagnosisCards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .solutionDescription {
+    min-height: 0;
+  }
+
+  .diagnosisCard {
+    padding: 1.35rem;
+  }
+
+  .guarantees {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryCta,
+  .secondaryCta,
+  .solutionCard,
+  .solutionIcon,
+  .serviceLink {
+    transition: none;
+  }
+}
