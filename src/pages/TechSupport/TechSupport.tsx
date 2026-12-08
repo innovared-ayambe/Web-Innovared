@@ -200,7 +200,11 @@ export function TechSupport() {
               </svg>
             </span>
             <p className={styles.technicalLabel}>SOPORTE ESPECIALIZADO</p>
-            <h2>Un diagnóstico claro. Un equipo cercano.</h2>
+            <h2>
+              Diagnóstico preciso.
+              <br />
+              Soporte cercano y confiable.
+            </h2>
             <p className={styles.technicalDescription}>
               Revisamos, explicamos y probamos cada equipo para que sepas qué necesita antes de
               autorizar cualquier reparación.
