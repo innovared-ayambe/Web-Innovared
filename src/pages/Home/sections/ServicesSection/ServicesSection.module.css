@@ -1,5 +1,5 @@
 .servicesSection {
-  padding: clamp(3.5rem, 8vw, 6rem) 0;
+  padding: clamp(3.5rem, 8vw, 6rem) 0 3rem;
   scroll-margin-top: 5rem;
   border-top: 1px solid var(--services-border-top);
   background: linear-gradient(180deg, var(--services-bg-start) 0%, var(--services-bg-end) 100%);
