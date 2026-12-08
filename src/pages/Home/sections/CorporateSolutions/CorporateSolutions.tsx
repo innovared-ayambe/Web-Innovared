@@ -45,6 +45,17 @@ const pillars: OperationalPillar[] = [
       </>
     ),
   },
+  {
+    title: 'Impresión e Identificación',
+    description:
+      'Venta y mantenimiento de impresoras, revisión de sistemas de tinta y consumibles, impresoras térmicas y etiquetadoras para negocios y florícolas.',
+    icon: (
+      <>
+        <path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+        <path d="M6 14h12v7H6zM17 11h.01" />
+      </>
+    ),
+  },
 ];
 
 export function CorporateSolutions() {

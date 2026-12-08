@@ -1,4 +1,5 @@
 import styles from './TechSupport.module.css';
+import { usePageSEO } from '../../hooks/usePageSEO';
 
 const whatsappNumber = '593988770026';
 
@@ -9,7 +10,7 @@ const technicalServices = [
       'Revisión de equipos que no encienden, se reinician o presentan fallas de hardware y temperatura.',
     checks: ['Diagnóstico de placa, disco y RAM', 'Cambio de componentes compatibles'],
     message:
-      'Hola Innovared, necesito información sobre reparación de computadoras o laptops. Mi equipo es: ',
+      'Hola InnovaRed, necesito información sobre reparación de computadoras o laptops. Mi equipo es: ',
     icon: (
       <>
         <rect x="3" y="4" width="18" height="13" rx="2" />
@@ -23,7 +24,7 @@ const technicalServices = [
       'Limpieza interna profunda, cambio de pasta térmica y aceleración del sistema antes de fallos críticos.',
     checks: ['Limpieza física y ventilación', 'Optimización y mejora a SSD / RAM'],
     message:
-      'Hola Innovared, necesito información sobre mantenimiento preventivo y optimización. Mi equipo es: ',
+      'Hola InnovaRed, necesito información sobre mantenimiento preventivo y optimización. Mi equipo es: ',
     icon: (
       <>
         <path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L15 12l-3-3z" />
@@ -37,7 +38,7 @@ const technicalServices = [
       'Instalación limpia y ordenada del sistema operativo cuidando previamente tus archivos importantes.',
     checks: ['Respaldo previo de información', 'Drivers y configuración completa'],
     message:
-      'Hola Innovared, necesito información sobre instalación de Windows y formateo. Mi equipo es: ',
+      'Hola InnovaRed, necesito información sobre instalación de Windows y formateo. Mi equipo es: ',
     icon: (
       <>
         <path d="m3 5 8-1v7H3zM13 3.8 21 3v8h-8zM3 13h8v7l-8-1zM13 13h8v8l-8-1z" />
@@ -50,7 +51,7 @@ const technicalServices = [
       'Dejamos tu computadora lista para estudiar, trabajar o administrar tu negocio sin conflictos.',
     checks: ['Paquete Office y utilitarios', 'Programas de diseño o gestión'],
     message:
-      'Hola Innovared, necesito información sobre instalación de programas y Microsoft Office. Mi equipo es: ',
+      'Hola InnovaRed, necesito información sobre instalación de programas y Microsoft Office. Mi equipo es: ',
     icon: (
       <>
         <rect x="4" y="3" width="16" height="18" rx="2" />
@@ -64,7 +65,7 @@ const technicalServices = [
       'Activación segura y revisión del estado de tus licencias originales de Windows y Microsoft Office.',
     checks: ['Licencias válidas y estables', 'Solución a errores de activación'],
     message:
-      'Hola Innovared, necesito información sobre activación de licencias de Windows y Office. Mi equipo es: ',
+      'Hola InnovaRed, necesito información sobre activación de licencias de Windows y Office. Mi equipo es: ',
     icon: (
       <>
         <path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6z" />
@@ -73,12 +74,12 @@ const technicalServices = [
     ),
   },
   {
-    title: 'Reparación y mantenimiento de impresoras',
+    title: 'Impresión y Soluciones de Identificación',
     description:
-      'Solución a atascos de papel, fallas de impresión, limpieza y configuración en red o Wi-Fi.',
-    checks: ['Mantenimiento y limpieza de cabezales', 'Configuración USB, Wi-Fi o red'],
+      'Venta y mantenimiento de impresoras, revisión de sistemas de tinta y consumibles, impresoras térmicas y etiquetadoras para negocios y florícolas.',
+    checks: ['Mantenimiento y diagnóstico de impresoras', 'Soluciones para etiquetas y consumibles'],
     message:
-      'Hola Innovared, necesito información sobre reparación y mantenimiento de impresoras. El modelo es: ',
+      'Hola InnovaRed, necesito información sobre impresión y soluciones de identificación: impresoras, tintas, consumibles, impresoras térmicas o etiquetadoras. Mi negocio/modelo es: ',
     icon: (
       <>
         <path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
@@ -147,8 +148,13 @@ function EquipmentIcon() {
 }
 
 export function TechSupport() {
+  usePageSEO(
+    'Mantenimiento y Reparación de Computadoras e Impresoras en Cayambe | InnovaRed',
+    'Servicio técnico en Cayambe para mantenimiento y reparación de computadoras, laptops e impresoras. Venta y soporte de impresoras térmicas y etiquetadoras para negocios y florícolas.',
+  );
+
   const diagnosisMessage =
-    'Hola Innovared, necesito ayuda con servicio técnico para mi equipo. El problema es: ';
+    'Hola InnovaRed, necesito ayuda con servicio técnico para mi equipo. El problema es: ';
 
   return (
     <>
@@ -161,9 +167,11 @@ export function TechSupport() {
               <span className={styles.titleHighlight}>Computadoras e Impresoras</span>
             </h1>
             <p className={styles.heroDescription}>
-              ¿Tu equipo está lento, no enciende o tu impresora falla? En Innova Red realizamos
+              ¿Tu equipo está lento, no enciende o tu impresora falla? En InnovaRed realizamos
               diagnóstico preciso, mantenimiento preventivo, formateo con respaldo seguro y
-              activación de licencias originales en Cayambe.
+              activación de licencias originales en Cayambe. También ofrecemos venta y
+              mantenimiento de impresoras, revisión de sistemas de tinta y consumibles, impresoras
+              térmicas y etiquetadoras para negocios y florícolas.
             </p>
             <p className={styles.coverageNote}>
               Atención en taller y visitas técnicas a domicilio o empresas en Cayambe con garantía
@@ -179,7 +187,7 @@ export function TechSupport() {
                 Solicitar diagnóstico
                 <WhatsAppIcon />
               </a>
-              <a className={styles.secondaryCta} href="/#catalogo">
+              <a className={styles.secondaryCta} href="/catalogo">
                 Ver catálogo de equipos
               </a>
             </div>
@@ -283,7 +291,7 @@ export function TechSupport() {
               </p>
             </article>
             <article className={styles.diagnosisCard}>
-              <p className={styles.lightEyebrow}>SOLUCIÓN INNOVA RED</p>
+              <p className={styles.lightEyebrow}>SOLUCIÓN INNOVARED</p>
               <h2>¿Cómo te ayudamos?</h2>
               <p>
                 Evaluamos tu equipo, te explicamos el trabajo y presupuesto antes de intervenir,

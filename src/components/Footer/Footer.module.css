@@ -76,9 +76,56 @@
   margin-top: 0;
 }
 
+.column > .contactText {
+  margin-bottom: 1rem;
+}
+
+.contactDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contactItem {
+  display: flex;
+  gap: 0.5rem;
+  color: var(--text-light-muted);
+}
+
+.addressItem {
+  align-items: flex-start;
+}
+
+.emailItem {
+  align-items: center;
+}
+
+.contactIcon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: 0 0 auto;
+  color: var(--color-primary-light);
+}
+
+.emailLink {
+  color: var(--text-light);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.emailLink:hover {
+  color: var(--color-primary-light);
+}
+
+.conversation {
+  margin-top: 1.25rem;
+}
+
 .contactLink {
   display: inline-block;
-  margin-top: 0.75rem;
   color: var(--text-light);
   font-weight: 600;
   text-decoration: none;
@@ -89,7 +136,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
-  margin-top: 1.25rem;
+  margin-top: 0.75rem;
 }
 
 .socialLink {
@@ -141,6 +188,7 @@
 @media (prefers-reduced-motion: reduce) {
   .link,
   .contactLink,
+  .emailLink,
   .socialLink {
     transition: none;
   }

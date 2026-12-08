@@ -5,7 +5,7 @@ const navigationLinks = [
   { type: 'link', label: 'INICIO', href: '/#inicio' },
   { type: 'link', label: 'NOSOTROS', href: '/nosotros' },
   { type: 'services', label: 'SERVICIOS' },
-  { type: 'link', label: 'CATÁLOGO', href: '/#catalogo' },
+  { type: 'link', label: 'CATÁLOGO', href: '/catalogo' },
   { type: 'link', label: 'CONTACTO', href: '/#contacto' },
 ] as const;
 
@@ -13,14 +13,16 @@ const serviceLinks = [
   { label: 'Instalaciones', href: '/instalaciones' },
   { label: 'Redes', href: '/redes' },
   { label: 'Servicio Técnico', href: '/servicio-tecnico' },
-  { label: 'Diseño Web', href: '/#diseno-web' },
+  { label: 'Diseño Web', href: '/diseno-web' },
 ];
 
 function isNavigationLinkActive(href: string, currentPath: string) {
   return (href === '/nosotros' && currentPath === '/nosotros')
+    || (href === '/catalogo' && currentPath === '/catalogo')
     || (href === '/instalaciones' && currentPath === '/instalaciones')
     || (href === '/redes' && currentPath === '/redes')
     || (href === '/servicio-tecnico' && currentPath === '/servicio-tecnico')
+    || (href === '/diseno-web' && currentPath === '/diseno-web')
     || (href === '/#inicio' && currentPath === '/');
 }
 
@@ -95,8 +97,8 @@ export function Navbar() {
   return (
     <header className={styles.navbar}>
       <div className={styles.container}>
-        <a className={styles.logo} href="/#inicio" aria-label="Innova Red, ir al inicio">
-          <img src="/logo-innovared.svg" alt="Innova Red" />
+        <a className={styles.logo} href="/#inicio" aria-label="InnovaRed, ir al inicio">
+          <img src="/logo-innovared.svg" alt="InnovaRed" />
         </a>
 
         <button

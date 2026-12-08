@@ -1,4 +1,5 @@
 import styles from './Installations.module.css';
+import { usePageSEO } from '../../hooks/usePageSEO';
 
 const installations = [
   {
@@ -81,6 +82,11 @@ function SectorIcon() {
 }
 
 export function Installations() {
+  usePageSEO(
+    'Cámaras de Seguridad e Instalación en Cayambe | InnovaRed',
+    'Instalación de cámaras de seguridad, videovigilancia, alarmas y control de acceso en Cayambe para hogares, comercios, empresas, instituciones y florícolas.',
+  );
+
   return (
     <>
       <section className={styles.hero} aria-labelledby="installations-title">
@@ -112,7 +118,7 @@ export function Installations() {
                   <path d="m8.2 7.5 1.8-.3 1.2 2.5-1.1.9c.6 1.2 1.5 2.1 2.8 2.7l.9-1.1 2.5 1.2-.3 1.8c-.1.5-.6.9-1.1.8-4.1-.7-7.3-3.9-8-8-.1-.5.3-1 .8-1.1Z" />
                 </svg>
               </a>
-              <a className={styles.secondaryCta} href="/#catalogo">
+              <a className={styles.secondaryCta} href="/catalogo">
                 Ver catálogo de equipos
               </a>
             </div>
@@ -203,7 +209,7 @@ export function Installations() {
               </p>
             </article>
             <article className={styles.diagnosisCard}>
-              <p className={styles.lightEyebrow}>SOLUCIÓN INNOVA RED</p>
+              <p className={styles.lightEyebrow}>SOLUCIÓN INNOVARED</p>
               <h2>¿Cómo lo implementamos?</h2>
               <p>
                 Evaluamos técnicamente el sitio, definimos puntos críticos, seleccionamos equipos

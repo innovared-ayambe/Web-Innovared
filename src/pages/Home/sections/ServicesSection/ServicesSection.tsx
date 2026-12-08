@@ -95,7 +95,7 @@ export function ServicesSection() {
         <p className={styles.description}>
           Tecnología, seguridad y conectividad para impulsar el crecimiento de tu empresa.
         </p>
-        <div className={styles.grid} id="catalogo">
+        <div className={styles.grid}>
           {services.map((service) => (
             <ServiceCard key={service.id} {...service} />
           ))}

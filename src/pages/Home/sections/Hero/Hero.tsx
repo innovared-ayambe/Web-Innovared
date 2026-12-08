@@ -11,13 +11,13 @@ export function Hero() {
           </h1>
           <p className={styles.tagline}>
             <span className={styles.taglineText}>
-              Conexión segura • Soporte experto • Presencia digital
+              NUEVA TECNOLOGÍA EN TUS MANOS
             </span>
           </p>
           <p className={styles.description}>
-            Brindamos soluciones integrales en instalaciones tecnológicas, redes estructuradas,
-            soporte técnico y diseño web con correos corporativos para empresas que buscan
-            eficiencia real.
+            InnovaRed ofrece soluciones tecnológicas integrales para hogares, comercios, empresas,
+            instituciones y florícolas en Cayambe: instalaciones, redes, soporte técnico y diseño
+            web para resolver necesidades cotidianas y productivas.
           </p>
           <div className={styles.ctaGroup}>
             <a
@@ -32,7 +32,7 @@ export function Hero() {
               </svg>
               Solicitar Cotización
             </a>
-            <a className={styles.secondaryCta} href="#catalogo">
+            <a className={styles.secondaryCta} href="/catalogo">
               Ver Catálogo
               <svg className={styles.ctaArrow} viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M4.5 10h11m-4.5-4.5 4.5 4.5-4.5 4.5" />

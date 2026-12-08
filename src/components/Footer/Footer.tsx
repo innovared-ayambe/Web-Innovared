@@ -3,6 +3,7 @@ import styles from './Footer.module.css';
 const navigationLinks = [
   { label: 'Inicio', href: '/#inicio' },
   { label: 'Nosotros', href: '/nosotros' },
+  { label: 'Catálogo', href: '/catalogo' },
   { label: 'Servicios', href: '/#servicios' },
   { label: 'Contacto', href: '/#contacto' },
 ];
@@ -11,7 +12,7 @@ const serviceLinks = [
   { label: 'Instalaciones', href: '/instalaciones' },
   { label: 'Redes', href: '/redes' },
   { label: 'Servicio Técnico', href: '/servicio-tecnico' },
-  { label: 'Diseño Web', href: '/#diseno-web' },
+  { label: 'Diseño Web', href: '/diseno-web' },
 ];
 
 const socialLinks = [
@@ -52,12 +53,13 @@ export function Footer() {
   return (
     <footer className={styles.footer} id="footer">
       <div className={styles.container}>
-        <section className={styles.brandColumn} aria-label="Acerca de Innova Red">
-          <a className={styles.logoLink} href="/#inicio" aria-label="Innova Red, ir al inicio">
-            <img className={styles.logo} src="/logo-innovared.svg" alt="Innova Red" />
+        <section className={styles.brandColumn} aria-label="Acerca de InnovaRed">
+          <a className={styles.logoLink} href="/#inicio" aria-label="InnovaRed, ir al inicio">
+            <img className={styles.logo} src="/logo-innovared.svg" alt="InnovaRed" />
           </a>
           <p className={styles.description}>
-            Soluciones tecnológicas para conectar, proteger e impulsar tu negocio.
+            NUEVA TECNOLOGÍA EN TUS MANOS. Soluciones tecnológicas integrales para hogares,
+            comercios, empresas, instituciones y florícolas en Cayambe.
           </p>
         </section>
 
@@ -92,27 +94,61 @@ export function Footer() {
             Contacto
           </h2>
           <p className={styles.contactText}>¿Necesitas asesoría para tu próximo proyecto?</p>
-          <a className={styles.contactLink} href="/#contacto">
-            Conversemos
-          </a>
-          <div className={styles.socialLinks} role="group" aria-label="Redes sociales">
-            {socialLinks.map(({ label, href, icon, comingSoon }) => (
-              <a
-                className={styles.socialLink}
-                key={label}
-                href={href}
-                onClick={comingSoon ? (event) => event.preventDefault() : undefined}
-                target={comingSoon ? undefined : '_blank'}
-                rel={comingSoon ? undefined : 'noopener noreferrer'}
-                aria-label={comingSoon ? `${label} (próximamente)` : label}
+          <ul className={styles.contactDetails}>
+            <li className={`${styles.contactItem} ${styles.addressItem}`}>
+              <svg
+                className={styles.contactIcon}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                aria-hidden="true"
               >
-                {icon}
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <span>Av. Natalia Jarrín y Venezuela, Cayambe – Ecuador</span>
+            </li>
+            <li className={`${styles.contactItem} ${styles.emailItem}`}>
+              <svg
+                className={styles.contactIcon}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m4 7 8 6 8-6" />
+              </svg>
+              <a className={styles.emailLink} href="mailto:CORREO_AQUI">
+                CORREO_AQUI
               </a>
-            ))}
+            </li>
+          </ul>
+          <div className={styles.conversation}>
+            <a className={styles.contactLink} href="/#contacto">
+              Conversemos
+            </a>
+            <div className={styles.socialLinks} role="group" aria-label="Redes sociales">
+              {socialLinks.map(({ label, href, icon, comingSoon }) => (
+                <a
+                  className={styles.socialLink}
+                  key={label}
+                  href={href}
+                  onClick={comingSoon ? (event) => event.preventDefault() : undefined}
+                  target={comingSoon ? undefined : '_blank'}
+                  rel={comingSoon ? undefined : 'noopener noreferrer'}
+                  aria-label={comingSoon ? `${label} (próximamente)` : label}
+                >
+                  {icon}
+                </a>
+              ))}
+            </div>
           </div>
         </section>
       </div>
-      <p className={styles.copyright}>© Innova Red. Todos los derechos reservados.</p>
+      <p className={styles.copyright}>© InnovaRed. Todos los derechos reservados.</p>
     </footer>
   );
 }

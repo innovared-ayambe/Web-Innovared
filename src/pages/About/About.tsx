@@ -1,9 +1,11 @@
 import styles from './About.module.css';
+import { usePageSEO } from '../../hooks/usePageSEO';
 
 const pillars = [
   {
-    title: 'Seguridad y respaldo',
-    description: 'Diseñamos sistemas pensados para proteger información, bienes y personas.',
+    title: 'Misión',
+    description:
+      'Acercar soluciones tecnológicas integrales, confiables y accesibles que mejoren la seguridad, conectividad y productividad de hogares, comercios, empresas, instituciones y florícolas de Cayambe.',
     icon: (
       <>
         <path d="M12 3 19 6v5c0 4.5-3 7.7-7 10-4-2.3-7-5.5-7-10V6l7-3Z" />
@@ -12,14 +14,25 @@ const pillars = [
     ),
   },
   {
-    title: 'Visión integral',
-    description: 'Podemos integrar seguridad, redes, soporte, web y automatización.',
+    title: 'Visión',
+    description:
+      'Ser un referente tecnológico local en Cayambe, reconocido por la calidad del servicio, la innovación y las relaciones de confianza con cada cliente.',
     icon: (
       <>
         <rect x="3.5" y="4" width="7" height="6" rx="1.5" />
         <rect x="13.5" y="4" width="7" height="6" rx="1.5" />
         <rect x="8.5" y="14" width="7" height="6" rx="1.5" />
         <path d="M7 10v2h10v-2m-5 2v2" />
+      </>
+    ),
+  },
+  {
+    title: 'Valores',
+    description:
+      'Trabajamos con responsabilidad, honestidad, respeto, compromiso con el cliente, aprendizaje continuo y atención cercana.',
+    icon: (
+      <>
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z" />
       </>
     ),
   },
@@ -49,6 +62,11 @@ const workSteps = [
 ];
 
 export function About() {
+  usePageSEO(
+    'Sobre Nosotros | InnovaRed - Nueva Tecnología en tus Manos',
+    'Conoce InnovaRed, equipo tecnológico de Cayambe que integra seguridad, redes, soporte técnico y desarrollo digital para hogares, comercios, empresas, instituciones y florícolas.',
+  );
+
   return (
     <>
       <section className={styles.hero} aria-labelledby="about-title">
@@ -60,9 +78,9 @@ export function About() {
               <span className={styles.titleHighlight}>Tu negocio también.</span>
             </h1>
             <p className={styles.heroDescription}>
-              Somos Innova Red. Conectamos conocimiento técnico y atención cercana para transformar
-              las necesidades de tu hogar o empresa en soluciones que puedas usar cada día.
-              Seguridad, conectividad y desarrollo tecnológico desde Cayambe.
+              Somos InnovaRed. Conectamos conocimiento técnico y atención cercana para ofrecer
+              soluciones tecnológicas integrales a hogares, comercios, empresas, instituciones y
+              florícolas en Cayambe. Seguridad, conectividad y desarrollo tecnológico a tu medida.
             </p>
             <a
               className={styles.cta}
@@ -70,7 +88,7 @@ export function About() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Hablar con Innova Red
+              Hablar con InnovaRed
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M5 12h14m-6-6 6 6-6 6" />
               </svg>

@@ -1,5 +1,8 @@
 import styles from './LocationSection.module.css';
 
+const locationAddress =
+  'Av. Natalia Jarrín (a media cuadra al sur de la calle Venezuela y Parque Rubén Rodríguez), Cayambe – Ecuador';
+
 export function LocationSection() {
   return (
     <section className={styles.locationSection} aria-labelledby="location-title">
@@ -31,7 +34,7 @@ export function LocationSection() {
               <div>
                 <h3 className={styles.infoTitle}>Dirección</h3>
                 <p className={styles.infoText}>
-                  Cayambe, Pichincha - Ecuador (Nueva dirección céntrica)
+                  {locationAddress}
                 </p>
               </div>
             </div>
@@ -60,13 +63,14 @@ export function LocationSection() {
 
         <div className={styles.mapWrapper}>
           <iframe
-            src="https://www.google.com/maps?q=Cayambe,+Pichincha,+Ecuador&output=embed"
+            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3989.8175016142263!2d-78.1501370250358!3d0.03670549996293647!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMMKwMDInMTIuMSJOIDc4wrAwOCc1MS4yIlc!5e0!3m2!1sen!2sec!4v1796745951001!5m2!1sen!2sec"
             width="100%"
             height="100%"
             style={{ border: 0 }}
+            allowFullScreen
             loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Ubicación de Innova Red en Cayambe"
+            referrerPolicy="strict-origin-when-cross-origin"
+            title="Ubicación de InnovaRed en Cayambe"
           />
         </div>
       </div>

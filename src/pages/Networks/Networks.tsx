@@ -1,4 +1,5 @@
 import styles from './Networks.module.css';
+import { usePageSEO } from '../../hooks/usePageSEO';
 
 const networkSolutions = [
   {
@@ -28,6 +29,18 @@ const networkSolutions = [
       <>
         <path d="M5 9.5a11 11 0 0 1 14 0M8 12.5a6.5 6.5 0 0 1 8 0m-5.3 3a2.1 2.1 0 0 1 2.6 0" />
         <circle cx="12" cy="18.5" r="0.8" fill="currentColor" stroke="none" />
+      </>
+    ),
+  },
+  {
+    title: 'Fibra Óptica y Conectividad LAN',
+    description:
+      'Implementación y soporte de enlaces y soluciones de fibra óptica, junto con redes LAN, cableado estructurado y Wi-Fi empresarial para una conectividad estable y escalable.',
+    checks: ['Enlaces de fibra óptica', 'Integración con redes existentes'],
+    icon: (
+      <>
+        <path d="M5 5h14v14H5zM9 9h6v6H9z" />
+        <path d="M2 12h3m14 0h3M12 2v3m0 14v3" />
       </>
     ),
   },
@@ -81,6 +94,11 @@ function SectorIcon() {
 }
 
 export function Networks() {
+  usePageSEO(
+    'Redes Informáticas, Fibra Óptica y Cableado Estructurado en Cayambe | InnovaRed',
+    'Implementación de redes LAN, fibra óptica, cableado estructurado y Wi-Fi empresarial en Cayambe para hogares, comercios, empresas, instituciones y florícolas.',
+  );
+
   return (
     <>
       <section className={styles.hero} aria-labelledby="networks-title">
@@ -92,9 +110,10 @@ export function Networks() {
               <span className={styles.titleHighlight}>y Cableado Estructurado</span>
             </h1>
             <p className={styles.heroDescription}>
-              Implementamos redes de comunicaciones para hogares, negocios, oficinas y florícolas.
-              Realizamos cableado estructurado, organización de racks, configuración de routers,
-              switches, access points y conectividad estable para cámaras IP y servidores.
+              Implementamos redes LAN y soluciones de conectividad para hogares, comercios,
+              empresas, instituciones y florícolas. Realizamos cableado estructurado, enlaces y
+              soluciones de fibra óptica, Wi-Fi empresarial, organización de racks, configuración
+              de routers, switches y conectividad para cámaras IP y servidores.
             </p>
             <p className={styles.coverageNote}>
               Cobertura técnica en Cayambe y sectores aledaños con asesoría, instalación ordenada,
@@ -113,7 +132,7 @@ export function Networks() {
                   <path d="m8.2 7.5 1.8-.3 1.2 2.5-1.1.9c.6 1.2 1.5 2.1 2.8 2.7l.9-1.1 2.5 1.2-.3 1.8c-.1.5-.6.9-1.1.8-4.1-.7-7.3-3.9-8-8-.1-.5.3-1 .8-1.1Z" />
                 </svg>
               </a>
-              <a className={styles.secondaryCta} href="/#catalogo">
+              <a className={styles.secondaryCta} href="/catalogo">
                 Ver catálogo de equipos
               </a>
             </div>
@@ -203,7 +222,7 @@ export function Networks() {
               </p>
             </article>
             <article className={styles.diagnosisCard}>
-              <p className={styles.lightEyebrow}>SOLUCIÓN INNOVA RED</p>
+              <p className={styles.lightEyebrow}>SOLUCIÓN INNOVARED</p>
               <h2>¿Cómo te ayudamos?</h2>
               <p>
                 Diseñamos e instalamos redes cableadas e inalámbricas con criterios técnicos,

@@ -1,0 +1,153 @@
+.catalog {
+  padding: clamp(3.5rem, 8vw, 6rem) 0;
+  background: var(--bg-secondary);
+}
+
+.container {
+  width: min(100% - 2rem, 75rem);
+  margin: 0 auto;
+}
+
+.header {
+  max-width: 46rem;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.title {
+  margin: 0.75rem 0 0;
+  color: var(--text-dark);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.description {
+  margin: 1rem 0 0;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.categoryGrid,
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+
+.categoryCard,
+.productCard {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-main);
+  box-shadow: var(--shadow-card);
+}
+
+.categoryCard {
+  display: flex;
+  min-height: 5rem;
+  align-items: center;
+  padding: 1.125rem;
+  color: var(--text-dark);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.emptyState {
+  margin: 2rem 0 0;
+  padding: 1.25rem;
+  border: 1px dashed var(--border-hover);
+  border-radius: var(--radius-card);
+  color: var(--text-muted);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.productCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.productPhoto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.productContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.125rem;
+}
+
+.productCategory,
+.productBrand {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.productName {
+  margin: 0.5rem 0 0.25rem;
+  color: var(--text-dark);
+  font-size: 1.125rem;
+}
+
+.productDescription {
+  margin: 0.75rem 0 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.specifications {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.availability {
+  margin: auto 0 1rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: var(--bg-primary-hover);
+  color: var(--color-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.quoteButton {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-btn);
+  background: var(--color-primary);
+  color: var(--text-light);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.quoteButton:hover {
+  background: var(--color-primary-dark);
+}
+
+.quoteButton:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 3px;
+}
