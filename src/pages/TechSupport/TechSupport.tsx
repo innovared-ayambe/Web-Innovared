@@ -187,7 +187,10 @@ export function TechSupport() {
                 Solicitar diagnóstico
                 <WhatsAppIcon />
               </a>
-              <a className={styles.secondaryCta} href="/catalogo">
+              <a
+                className={styles.secondaryCta}
+                href="/catalogo?category=componentes&from=tech-support"
+              >
                 Ver catálogo de equipos
               </a>
             </div>

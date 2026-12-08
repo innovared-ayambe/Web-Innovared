@@ -291,8 +291,20 @@
   font-size: 0.8125rem;
 }
 
+.identity {
+  padding: clamp(3rem, 6vw, 4.5rem) 0;
+  padding-bottom: 2.5rem;
+  background: var(--bg-main);
+}
+
+.identityContainer {
+  width: min(100% - 2rem, 75rem);
+  margin: 0 auto;
+}
+
 .process {
   padding: clamp(4rem, 8vw, 6.5rem) 0;
+  padding-top: 2.5rem;
   background: var(--bg-main);
 }
 
@@ -324,8 +336,9 @@
 
 .pillarsGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: stretch;
+  gap: 1.5rem;
   margin-top: 2rem;
 }
 
@@ -456,6 +469,10 @@
 
   .processContainer {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pillarsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

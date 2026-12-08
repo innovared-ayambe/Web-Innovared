@@ -23,6 +23,10 @@
   --text-subtle: #64748B;
   --text-light: #FFFFFF;
   --text-light-muted: #CBD5E1;
+  --status-available-bg: #DCFCE7;
+  --status-available-text: #15803D;
+  --status-check-bg: #FEF3C7;
+  --status-check-text: #92400E;
   --border-subtle: #E2E8F0;
   --border-hover: #BFDBFE;
   --border-divider: #F1F5F9;

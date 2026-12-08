@@ -151,6 +151,36 @@ export function About() {
         </div>
       </section>
 
+      <section className={styles.identity} aria-labelledby="identity-title">
+        <div className={styles.identityContainer}>
+          <p className={styles.processEyebrow}>IDENTIDAD CORPORATIVA</p>
+          <h2 className={styles.processTitle} id="identity-title">
+            Nuestra esencia
+          </h2>
+
+          <div className={styles.pillarsGrid}>
+            {pillars.map(({ title, description, icon }) => (
+              <article className={styles.pillarCard} key={title}>
+                <span className={styles.pillarIcon} aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    {icon}
+                  </svg>
+                </span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className={styles.process} aria-labelledby="process-title">
         <div className={styles.processContainer}>
           <div className={styles.processIntro}>
@@ -162,27 +192,6 @@ export function About() {
               Seguimos un proceso simple pero técnico para que cada proyecto tenga claridad desde
               el inicio.
             </p>
-
-            <div className={styles.pillarsGrid}>
-              {pillars.map(({ title, description, icon }) => (
-                <article className={styles.pillarCard} key={title}>
-                  <span className={styles.pillarIcon} aria-hidden="true">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      {icon}
-                    </svg>
-                  </span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </article>
-              ))}
-            </div>
           </div>
 
           <ol className={styles.timeline} aria-label="Etapas de nuestro proceso de trabajo">

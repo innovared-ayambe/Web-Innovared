@@ -118,7 +118,10 @@ export function Installations() {
                   <path d="m8.2 7.5 1.8-.3 1.2 2.5-1.1.9c.6 1.2 1.5 2.1 2.8 2.7l.9-1.1 2.5 1.2-.3 1.8c-.1.5-.6.9-1.1.8-4.1-.7-7.3-3.9-8-8-.1-.5.3-1 .8-1.1Z" />
                 </svg>
               </a>
-              <a className={styles.secondaryCta} href="/catalogo">
+              <a
+                className={styles.secondaryCta}
+                href="/catalogo?category=camaras&from=installations"
+              >
                 Ver catálogo de equipos
               </a>
             </div>

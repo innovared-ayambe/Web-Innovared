@@ -8,10 +8,27 @@ import { Networks } from './pages/Networks/Networks';
 import { TechSupport } from './pages/TechSupport/TechSupport';
 import { WebDesign } from './pages/WebDesign/WebDesign';
 import { Catalog } from './pages/Catalog/Catalog';
+import { isCatalogCategoryId, type CatalogCategoryId } from './data/catalog';
 import styles from './App.module.css';
 
 function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const searchParams = new URLSearchParams(window.location.search);
+  const categoryParam = searchParams.get('category');
+  const initialCategory: CatalogCategoryId | 'all' =
+    categoryParam && isCatalogCategoryId(categoryParam) ? categoryParam : 'all';
+  const sourcePages = {
+    installations: { pageId: 'installations', label: 'Instalaciones' },
+    networks: { pageId: 'networks', label: 'Redes' },
+    'tech-support': { pageId: 'tech-support', label: 'Servicio Técnico' },
+  };
+  const sourcePage = searchParams.get('from');
+  const fromPage =
+    sourcePage === 'installations' ||
+    sourcePage === 'networks' ||
+    sourcePage === 'tech-support'
+      ? sourcePages[sourcePage]
+      : null;
 
   return (
     <>
@@ -20,7 +37,7 @@ function App() {
         {currentPath === '/nosotros' ? (
           <About />
         ) : currentPath === '/catalogo' ? (
-          <Catalog />
+          <Catalog initialCategory={initialCategory} fromPage={fromPage} />
         ) : currentPath === '/instalaciones' ? (
           <Installations />
         ) : currentPath === '/redes' ? (
