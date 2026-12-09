@@ -279,26 +279,6 @@
   font-weight: 600;
 }
 
-.availability {
-  display: inline-flex;
-  min-height: 1.55rem;
-  align-items: center;
-  padding: 0.25rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 700;
-}
-
-.available {
-  background: var(--status-available-bg);
-  color: var(--status-available-text);
-}
-
-.checkAvailability {
-  background: var(--status-check-bg);
-  color: var(--status-check-text);
-}
-
 .productName {
   margin: 0.7rem 0 0;
   color: var(--text-dark);
@@ -308,11 +288,36 @@
 }
 
 .productModel {
-  margin: 0.4rem 0 1.1rem;
+  margin: 0.4rem 0 0.7rem;
   color: var(--text-muted);
   font-size: 0.875rem;
   line-height: 1.45;
   overflow-wrap: anywhere;
+}
+
+.referencePrice,
+.priceInquiry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0 0 1rem;
+}
+
+.referencePrice span {
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.referencePrice strong {
+  color: var(--color-primary);
+  font-size: 1.1rem;
+}
+
+.priceInquiry {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .quoteButton {

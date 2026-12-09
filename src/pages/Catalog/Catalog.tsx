@@ -63,9 +63,11 @@ function WhatsAppIcon() {
 
 function ProductCard({ product }: { product: CatalogProduct }) {
   const [imageFailed, setImageFailed] = useState(false);
+  const productModel = product.model ? ` (Modelo: ${product.model})` : '';
   const quoteMessage =
-    `Hola InnovaRed, me gustaría consultar el precio y disponibilidad de: ${product.name} ` +
-    `(Modelo: ${product.model}).`;
+    product.price === null
+      ? `Hola InnovaRed, ¿el ${product.name}${productModel} sigue disponible y cuál es su precio?`
+      : `Hola InnovaRed, ¿el ${product.name}${productModel} sigue disponible a $${product.price.toFixed(2)}?`;
   const showImage = product.image && !imageFailed;
 
   return (
@@ -89,15 +91,18 @@ function ProductCard({ product }: { product: CatalogProduct }) {
         <p className={styles.productCategory}>
           {catalogCategories.find((category) => category.id === product.category)?.shortName}
         </p>
-        <span
-          className={`${styles.availability} ${
-            product.availability === 'Disponible' ? styles.available : styles.checkAvailability
-          }`}
-        >
-          {product.availability}
-        </span>
         <h3 className={styles.productName}>{product.name}</h3>
-        <p className={styles.productModel}>Modelo: {product.model}</p>
+        {product.model !== null && (
+          <p className={styles.productModel}>Modelo: {product.model}</p>
+        )}
+        {product.price === null ? (
+          <p className={styles.priceInquiry}>Consultar por WhatsApp</p>
+        ) : (
+          <p className={styles.referencePrice}>
+            <span>Precio referencial</span>
+            <strong>${product.price.toFixed(2)}</strong>
+          </p>
+        )}
         <a
           className={styles.quoteButton}
           href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(quoteMessage)}`}
@@ -126,7 +131,7 @@ export function Catalog({ initialCategory = 'all', fromPage = null }: CatalogPro
     const matchesCategory = selectedCategory === 'all' || product.category === selectedCategory;
     const matchesSearch =
       !normalizedSearch ||
-      `${product.name} ${product.model}`.toLocaleLowerCase('es').includes(normalizedSearch);
+      `${product.name} ${product.model ?? ''}`.toLocaleLowerCase('es').includes(normalizedSearch);
     return matchesCategory && matchesSearch;
   });
   const visibleCategories =
