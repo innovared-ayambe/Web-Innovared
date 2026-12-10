@@ -6,9 +6,33 @@ interface CatalogSourceEntry {
   model: string | null;
   category: CatalogCategoryId;
   price: number | null;
+  image?: string | null;
 }
 
-export const catalogSourceEntries: CatalogSourceEntry[] = [
+const downloadedProductImages: Record<string, string> = {
+  "ventilador-gamemax-gamma-200-argb-arcoiris-intel-r4-a": "/images/catalog/ventilador-gamemax-gamma-200-argb-arcoiris-intel-r4-a.webp",
+  "teclado-anera-usb-multimedia-kl-603-r4-g": "/images/catalog/teclado-anera-usb-multimedia-kl-603-r4-g.webp",
+  "ventilador-gamemax-gamma-90-black-120mm-argb-150-r5-a": "/images/catalog/ventilador-gamemax-gamma-90-black-120mm-argb-150-r5-a.webp",
+  "ventilador-gamemax-sigma-520-argb-compatible-con-r6-a": "/images/catalog/ventilador-gamemax-sigma-520-argb-compatible-con-r6-a.webp",
+  "teclado-genius-kb100-usb-r6-g": "/images/catalog/teclado-genius-kb100-usb-r6-g.webp",
+  "ventilador-gamemax-sigma-550-arbg-infinity-220w-r7-a": "/images/catalog/ventilador-gamemax-sigma-550-arbg-infinity-220w-r7-a.webp",
+  "refrigeracion-liquida-gamemax-1-fan-rbg-icechill-r8-a": "/images/catalog/refrigeracion-liquida-gamemax-1-fan-rbg-icechill-r8-a.webp",
+  "teclado-unno-tekno-usb-kb6701bk-r9-g": "/images/catalog/teclado-unno-tekno-usb-kb6701bk-r9-g.webp",
+  "teclado-genius-slimstar-126-multimedia-ultradelg-r10-g": "/images/catalog/teclado-genius-slimstar-126-multimedia-ultradelg-r10-g.webp",
+  "refrigeracion-liquida-gamemax-3-fan-rbg-icechill-r11-a": "/images/catalog/refrigeracion-liquida-gamemax-3-fan-rbg-icechill-r11-a.webp",
+  "enclousure-2-5-usb-3-2-adata-ec600-para-disco-r11-d": "/images/catalog/enclousure-2-5-usb-3-2-adata-ec600-para-disco-r11-d.webp",
+  "refrigeracion-liquida-corsair-h150-3-fan-rgb-360-r13-a": "/images/catalog/refrigeracion-liquida-corsair-h150-3-fan-rgb-360-r13-a.webp",
+  "teclado-genius-slimstar-7250bt-bluetooth-y-wirel-r13-g": "/images/catalog/teclado-genius-slimstar-7250bt-bluetooth-y-wirel-r13-g.webp",
+  "enclosure-hiksemi-para-disco-nvme-usb-c-metalico-r14-d": "/images/catalog/enclosure-hiksemi-para-disco-nvme-usb-c-metalico-r14-d.webp",
+  "kit-meetion-teclado-mouse-usb-at100-r14-g": "/images/catalog/kit-meetion-teclado-mouse-usb-at100-r14-g.webp",
+  "intel-core-i3-10100f-sin-video-10magen-3-60-4-30-r15-a": "/images/catalog/intel-core-i3-10100f-sin-video-10magen-3-60-4-30-r15-a.webp",
+  "kit-meetion-teclado-mouse-usb-c100-r15-g": "/images/catalog/kit-meetion-teclado-mouse-usb-c100-r15-g.webp",
+  "intel-core-i3-10105-10magen-3-70-4-40-lga-1200-r16-a": "/images/catalog/intel-core-i3-10105-10magen-3-70-4-40-lga-1200-r16-a.webp",
+  "teclado-meetion-numerico-mt-kb015-gaming-r16-g": "/images/catalog/teclado-meetion-numerico-mt-kb015-gaming-r16-g.webp",
+  "intel-core-i5-10400-10magen-2-90-4-30ghz-lga-120-r17-a": "/images/catalog/intel-core-i5-10400-10magen-2-90-4-30ghz-lga-120-r17-a.webp",
+};
+
+const sourceEntries: CatalogSourceEntry[] = [
   {"id":"ventilador-gamemax-gamma-200-argb-arcoiris-intel-r4-a","name":"Ventilador Gamemax Gamma 200 Argb Arcoiris Intel Lga 775 115x 1200 1366 Y Amd Am3/Am4","model":"Gamma 200","category":"componentes","price":16.2},
   {"id":"dvd-writer-externo-slim-usb-3-0-usb-tipo-c-r4-d","name":"Dvd Writer Externo Slim Usb 3.0 + Usb Tipo C","model":null,"category":"computacion","price":35.1},
   {"id":"teclado-anera-usb-multimedia-kl-603-r4-g","name":"Teclado Anera Usb multimedia KL-603","model":"KL-603","category":"computacion","price":7.83},
@@ -981,7 +1005,7 @@ export const catalogSourceEntries: CatalogSourceEntry[] = [
   {"id":"word-radioenlace-cpe-t3-r15","name":"Radioenlace / CPE","model":"Ubiquiti LiteBeam M5 LBE-M5-23","category":"redes","price":null},
   {"id":"word-conector-mecanico-de-fibra-optica-t3-r16","name":"Conector mecánico de fibra óptica","model":"SC/APC","category":"cables","price":null},
   {"id":"word-plug-modular-de-red-t3-r17","name":"Plug modular de red","model":"CAT6","category":"cables","price":null},
-  {"id":"word-cable-de-red-t3-r18","name":"Cable de red","model":null,"category":"cables","price":null},
+  {"id":"word-cable-de-red-t3-r18","name":"Cable de red","model":null,"category":"cables","price":null,"image":"/images/catalog/word-cable-de-red-t3-r18.webp"},
   {"id":"word-ponchadora-rj45-rj11-t3-r19","name":"Ponchadora RJ45 / RJ11","model":"ALHUA RJ45-RJ11","category":"cables","price":null},
   {"id":"word-impresora-multifuncion-ecotank-t4-r2","name":"Impresora multifunción EcoTank","model":"Epson EcoTank L3350","category":"impresion","price":null},
   {"id":"word-tinta-epson-magenta-t4-r3","name":"Tinta Epson magenta","model":"T6643 / referencia inventario","category":"impresion","price":null},
@@ -1066,7 +1090,7 @@ export const catalogSourceEntries: CatalogSourceEntry[] = [
   {"id":"word-parlante-multimedia-t5-r24","name":"Parlante multimedia","model":"S371","category":"computacion","price":null},
   {"id":"word-parlante-portatil-t5-r25","name":"Parlante portátil","model":"F88","category":"computacion","price":null},
   {"id":"word-smart-band-pulsera-inteligente-t5-r26","name":"Smart Band / pulsera inteligente","model":"Smart Band 8","category":"telefonia","price":null},
-  {"id":"word-reloj-accesorio-de-mano-t5-r27","name":"Reloj / accesorio de mano","model":null,"category":"telefonia","price":null},
+  {"id":"word-reloj-accesorio-de-mano-t5-r27","name":"Reloj / accesorio de mano","model":null,"category":"telefonia","price":null,"image":"/images/catalog/word-reloj-accesorio-de-mano-t5-r27.webp"},
   {"id":"word-cargador-ldnio-tipo-c-t6-r2","name":"Cargador LDNIO Tipo-C","model":"Tipo-C","category":"telefonia","price":null},
   {"id":"word-cargador-ldnio-para-iphone-t6-r3","name":"Cargador LDNIO para iPhone","model":"iPhone","category":"telefonia","price":null},
   {"id":"word-cargador-ldnio-v8-t6-r4","name":"Cargador LDNIO V8","model":"V8","category":"telefonia","price":null},
@@ -1110,12 +1134,12 @@ export const catalogSourceEntries: CatalogSourceEntry[] = [
   {"id":"word-cable-de-poder-t7-r4","name":"Cable de poder","model":"10A 250V","category":"cables","price":null},
   {"id":"word-cable-de-poder-tipo-trebol-t7-r5","name":"Cable de poder tipo trébol","model":"L03314-501","category":"cables","price":null},
   {"id":"word-cable-usb-2-0-t7-r6","name":"Cable USB 2.0","model":"USB 2.0","category":"cables","price":null},
-  {"id":"word-cable-de-internet-t7-r7","name":"Cable de internet","model":null,"category":"cables","price":null},
+  {"id":"word-cable-de-internet-t7-r7","name":"Cable de internet","model":null,"category":"cables","price":null,"image":"/images/catalog/word-cable-de-internet-t7-r7.webp"},
   {"id":"word-cable-de-alta-velocidad-para-tv-t7-r8","name":"Cable de alta velocidad para TV","model":"AWX-1008C","category":"cables","price":null},
   {"id":"word-cableado-accesorio-t7-r9","name":"Cableado / accesorio","model":"Phelestar","category":"cables","price":null},
   {"id":"word-accesorio-de-cableado-t7-r10","name":"Accesorio de cableado","model":"3662206","category":"cables","price":null},
   {"id":"word-cable-de-entrada-atx-power-boost-t7-r11","name":"Cable de entrada ATX / Power Boost","model":"Entrada AUX","category":"cables","price":null},
-  {"id":"word-cable-de-red-t7-r12","name":"Cable de red","model":null,"category":"cables","price":null},
+  {"id":"word-cable-de-red-t7-r12","name":"Cable de red","model":null,"category":"cables","price":null,"image":"/images/catalog/word-cable-de-red-t7-r12.webp"},
   {"id":"word-adaptador-vga-t7-r13","name":"Adaptador VGA","model":"VAR010","category":"cables","price":null},
   {"id":"word-adaptador-type-c-a-hdtv-t7-r14","name":"Adaptador Type-C a HDTV","model":"LM24-10-487","category":"cables","price":null},
   {"id":"word-adaptador-usb-a-hdmi-t7-r15","name":"Adaptador USB a HDMI","model":"USB a HDMI 1080p","category":"cables","price":null},
@@ -1133,7 +1157,7 @@ export const catalogSourceEntries: CatalogSourceEntry[] = [
   {"id":"word-fuente-de-poder-atx-t8-r13","name":"Fuente de poder ATX","model":"ATX-900W","category":"componentes","price":null},
   {"id":"word-fuente-de-poder-t8-r14","name":"Fuente de poder","model":"AE600W 600W","category":"componentes","price":null},
   {"id":"word-tarjeta-grafica-video-t8-r15","name":"Tarjeta gráfica / video","model":"AKN610D3S2GL1","category":"componentes","price":null},
-  {"id":"word-placa-madre-t8-r16","name":"Placa madre","model":null,"category":"componentes","price":null},
+  {"id":"word-placa-madre-t8-r16","name":"Placa madre","model":null,"category":"componentes","price":null,"image":"/images/catalog/word-placa-madre-t8-r16.webp"},
   {"id":"word-pasta-termica-de-alto-rendimiento-t8-r17","name":"Pasta térmica de alto rendimiento","model":"Quantum TH-501704","category":"componentes","price":null},
   {"id":"word-ventilador-para-computadora-t8-r18","name":"Ventilador para computadora","model":"AE-CP139","category":"componentes","price":null},
   {"id":"word-base-refrigerante-cooling-pad-t8-r19","name":"Base refrigerante / Cooling Pad","model":"AE-CP139","category":"componentes","price":null},
@@ -1141,3 +1165,8 @@ export const catalogSourceEntries: CatalogSourceEntry[] = [
   {"id":"word-pasta-solucion-de-limpieza-t8-r21","name":"Pasta / solución de limpieza","model":"Cleaning Solution LM-9-60","category":"componentes","price":null},
   {"id":"word-ventilador-accesorio-t8-r22","name":"Ventilador / accesorio","model":null,"category":"componentes","price":null}
 ];
+
+export const catalogSourceEntries: CatalogSourceEntry[] = sourceEntries.map((entry) => {
+  const image = entry.image ?? downloadedProductImages[entry.id];
+  return image ? { ...entry, image } : entry;
+});

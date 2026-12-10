@@ -62,28 +62,29 @@ function WhatsAppIcon() {
 }
 
 function ProductCard({ product }: { product: CatalogProduct }) {
-  const [imageFailed, setImageFailed] = useState(false);
   const productModel = product.model ? ` (Modelo: ${product.model})` : '';
   const quoteMessage =
     product.price === null
       ? `Hola InnovaRed, ¿el ${product.name}${productModel} sigue disponible y cuál es su precio?`
       : `Hola InnovaRed, ¿el ${product.name}${productModel} sigue disponible a $${product.price.toFixed(2)}?`;
-  const showImage = product.image && !imageFailed;
 
   return (
     <article className={styles.productCard}>
       <div className={styles.imageFrame}>
-        {showImage ? (
+        {product.image ? (
           <img
             className={styles.productImage}
-            src={product.image ?? undefined}
+            src={product.image}
             alt={product.name}
-            onError={() => setImageFailed(true)}
+            loading="lazy"
           />
         ) : (
-          <div className={styles.imagePlaceholder}>
+          <div
+            className={styles.imagePlaceholder}
+            role="img"
+            aria-label={`Imagen no disponible: ${product.name}`}
+          >
             <CategoryIcon category={product.category} />
-            <span>Espacio para foto del producto</span>
           </div>
         )}
       </div>

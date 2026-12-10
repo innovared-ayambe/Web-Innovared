@@ -86,7 +86,7 @@ export const catalogCategories: CatalogCategory[] = [
 export const catalogProducts: CatalogProduct[] = catalogSourceEntries.map((entry) => ({
   ...entry,
   specifications: [],
-  image: null,
+  image: entry.image ?? null,
 }));
 
 export function isCatalogCategoryId(value: string): value is CatalogCategoryId {

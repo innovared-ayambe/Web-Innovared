@@ -7,6 +7,26 @@ Currently, two official plugins are available:
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
 - [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
+## Catalog product images
+
+The image-fetching script searches Wikimedia Commons and only accepts CC0 or public-domain images.
+It updates `src/data/catalogSourceEntries.ts` in batches of 15 products.
+
+Try it with 50 products:
+
+```sh
+npm run fetch:product-images -- --limit=50
+```
+
+Run it for all products that still have no image:
+
+```sh
+npm run fetch:product-images
+```
+
+Images are resized to fit within 600 × 600 pixels and saved as WebP with `sharp`. If `sharp` is
+unavailable, the script can save qualifying JPEG thumbnails instead.
+
 ## React Compiler
 
 The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
