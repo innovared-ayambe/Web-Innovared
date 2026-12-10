@@ -5,7 +5,7 @@ const navigationLinks = [
   { label: 'Nosotros', href: '/nosotros' },
   { label: 'Catálogo', href: '/catalogo' },
   { label: 'Servicios', href: '/#servicios' },
-  { label: 'Contacto', href: '/#contacto' },
+  { label: 'Contacto', href: '/contacto' },
 ];
 
 const serviceLinks = [
@@ -107,7 +107,7 @@ export function Footer() {
                 <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
                 <circle cx="12" cy="10" r="2.5" />
               </svg>
-              <span>Av. Natalia Jarrín y Venezuela, Cayambe – Ecuador</span>
+              <span>Av. Natalia Jarrín y Venezuela, Cayambe, Pichincha, Ecuador</span>
             </li>
             <li className={`${styles.contactItem} ${styles.emailItem}`}>
               <svg
@@ -121,13 +121,13 @@ export function Footer() {
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path d="m4 7 8 6 8-6" />
               </svg>
-              <a className={styles.emailLink} href="mailto:CORREO_AQUI">
-                CORREO_AQUI
+              <a className={styles.emailLink} href="mailto:innovaredcayambe@gmail.com">
+                innovaredcayambe@gmail.com
               </a>
             </li>
           </ul>
           <div className={styles.conversation}>
-            <a className={styles.contactLink} href="/#contacto">
+            <a className={styles.contactLink} href="/contacto">
               Conversemos
             </a>
             <div className={styles.socialLinks} role="group" aria-label="Redes sociales">

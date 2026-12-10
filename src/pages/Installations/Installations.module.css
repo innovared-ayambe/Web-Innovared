@@ -46,11 +46,13 @@
   font-size: clamp(2.35rem, 4.5vw, 3.8rem);
   font-weight: 800;
   letter-spacing: -0.055em;
-  line-height: 1.08;
+  line-height: 1.15;
+  overflow: visible;
 }
 
 .titleHighlight {
   width: fit-content;
+  padding-bottom: 0.15em;
   background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
   background-clip: text;
   color: transparent;

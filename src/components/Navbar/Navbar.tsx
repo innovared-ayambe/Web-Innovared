@@ -6,7 +6,7 @@ const navigationLinks = [
   { type: 'link', label: 'NOSOTROS', href: '/nosotros' },
   { type: 'services', label: 'SERVICIOS' },
   { type: 'link', label: 'CATÁLOGO', href: '/catalogo' },
-  { type: 'link', label: 'CONTACTO', href: '/#contacto' },
+  { type: 'link', label: 'CONTACTO', href: '/contacto' },
 ] as const;
 
 const serviceLinks = [
@@ -18,6 +18,7 @@ const serviceLinks = [
 
 function isNavigationLinkActive(href: string, currentPath: string) {
   return (href === '/nosotros' && currentPath === '/nosotros')
+    || (href === '/contacto' && currentPath === '/contacto')
     || (href === '/catalogo' && currentPath === '/catalogo')
     || (href === '/instalaciones' && currentPath === '/instalaciones')
     || (href === '/redes' && currentPath === '/redes')

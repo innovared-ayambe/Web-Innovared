@@ -8,6 +8,7 @@ import { Networks } from './pages/Networks/Networks';
 import { TechSupport } from './pages/TechSupport/TechSupport';
 import { WebDesign } from './pages/WebDesign/WebDesign';
 import { Catalog } from './pages/Catalog/Catalog';
+import { Contact } from './pages/Contact/Contact';
 import { isCatalogCategoryId, type CatalogCategoryId } from './data/catalog';
 import styles from './App.module.css';
 
@@ -36,6 +37,8 @@ function App() {
       <main className={styles.main}>
         {currentPath === '/nosotros' ? (
           <About />
+        ) : currentPath === '/contacto' ? (
+          <Contact />
         ) : currentPath === '/catalogo' ? (
           <Catalog initialCategory={initialCategory} fromPage={fromPage} />
         ) : currentPath === '/instalaciones' ? (

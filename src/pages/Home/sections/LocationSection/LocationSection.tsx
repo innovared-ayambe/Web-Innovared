@@ -1,7 +1,7 @@
 import styles from './LocationSection.module.css';
 
 const locationAddress =
-  'Av. Natalia Jarrín (a media cuadra al sur de la calle Venezuela y Parque Rubén Rodríguez), Cayambe – Ecuador';
+  'Av. Natalia Jarrín (a media cuadra al sur de la calle Venezuela y Parque Rubén Rodríguez), Cayambe, Pichincha, Ecuador';
 
 export function LocationSection() {
   return (
