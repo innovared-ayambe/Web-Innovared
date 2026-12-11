@@ -14,11 +14,29 @@ const excludedTerms = /\b(logo|banner|watermark|wordmark|icon|flag)\b/i;
 const reusableLicense = /\b(CC0|public domain)\b/i;
 let lastRequestCompletedAt = 0;
 
-const limitArgument = process.argv.find((argument) => argument.startsWith('--limit='));
-const limit = limitArgument ? Number(limitArgument.slice('--limit='.length)) : Infinity;
+function getArgument(name) {
+  const prefix = `${name}=`;
+  const argument = process.argv.find((value) => value.startsWith(prefix));
+  if (argument) return argument.slice(prefix.length).trim();
 
-if (limitArgument && (!Number.isInteger(limit) || limit < 1)) {
+  const index = process.argv.indexOf(name);
+  return index >= 0 ? process.argv[index + 1]?.trim() ?? '' : '';
+}
+
+const limitArgument = getArgument('--limit');
+const limit = limitArgument ? Number(limitArgument) : Infinity;
+const queryFilter = getArgument('--query');
+const resetMatch = getArgument('--reset-match');
+
+if (process.argv.some((argument) => argument === '--limit' || argument.startsWith('--limit=')) &&
+  (!Number.isInteger(limit) || limit < 1)) {
   throw new Error('El parámetro --limit debe ser un entero positivo.');
+}
+if (process.argv.some((argument) => argument === '--query' || argument.startsWith('--query=')) && !queryFilter) {
+  throw new Error('El parámetro --query requiere un texto para filtrar los productos.');
+}
+if (process.argv.some((argument) => argument === '--reset-match' || argument.startsWith('--reset-match=')) && !resetMatch) {
+  throw new Error('El parámetro --reset-match requiere una palabra para filtrar los productos.');
 }
 
 let sharp = null;
@@ -51,13 +69,37 @@ for (let index = 0; index < lines.length; index += 1) {
   products.push({ entry, index, match });
 }
 
+function normalizeSearchText(value) {
+  return value
+    .replace(/\bW\s*\/\s*D\b/gi, 'Western Digital')
+    .replace(/\bT\s*\/\s*C\b/gi, 'Tipo C')
+    .replace(/\b24\s*\/\s*7\b/gi, ' ')
+    .replace(/\b\d+(?:[.,]\d+)?\s*["“”]/g, ' ')
+    .replace(/[+/]/g, ' ')
+    .replace(/[^\p{L}\p{N}.-]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function matchesFilter(entry, filter) {
+  if (!filter) return true;
+  const normalizedFilter = normalizeSearchText(filter).toLocaleLowerCase();
+  const normalizedProduct = normalizeSearchText(`${entry.name} ${entry.model ?? ''} ${entry.id}`).toLocaleLowerCase();
+  return normalizedProduct.includes(normalizedFilter);
+}
+
+const hasProductFilter = Boolean(queryFilter || resetMatch);
 const pendingProducts = products
-  .filter(({ entry }) => entry.image == null)
+  .filter(({ entry }) =>
+    hasProductFilter
+      ? matchesFilter(entry, queryFilter) && matchesFilter(entry, resetMatch)
+      : entry.image == null,
+  )
   .sort((left, right) => Number(right.entry.model !== null) - Number(left.entry.model !== null))
   .slice(0, limit);
 
 if (pendingProducts.length === 0) {
-  console.log('No hay productos sin imagen pendientes.');
+  console.log('No hay productos que coincidan con los filtros pendientes.');
   process.exit(0);
 }
 
@@ -127,22 +169,104 @@ async function resizeProductImage(imageBuffer) {
   }
 }
 
-async function findImage(product) {
-  const stopWords = new Set(['intel', 'amd', 'lga', 'compatible', 'pulgadas', 'pulgada']);
-  const nameKeywords = [];
-  for (const word of product.name.match(/[\p{L}\p{N}]+/gu) ?? []) {
-    if (stopWords.has(word.toLocaleLowerCase())) break;
-    nameKeywords.push(word);
-    if (nameKeywords.length === 4) break;
+async function findReusableCommonsImage(searchTerm, relevantTerms = /\b(hard disk|hard drive|disk drive|hdd)\b/i) {
+  const searchUrl = new URL(apiUrl);
+  searchUrl.searchParams.set('action', 'query');
+  if (searchTerm.startsWith('File:')) {
+    searchUrl.searchParams.set('titles', searchTerm);
+  } else {
+    searchUrl.searchParams.set('generator', 'search');
+    searchUrl.searchParams.set('gsrsearch', searchTerm);
+    searchUrl.searchParams.set('gsrnamespace', '6');
+    searchUrl.searchParams.set('gsrlimit', '20');
   }
-  const queryWords = [...nameKeywords];
-  for (const word of product.model?.match(/[\p{L}\p{N}]+/gu) ?? []) {
-    if (!queryWords.some((keyword) => keyword.toLocaleLowerCase() === word.toLocaleLowerCase())) {
-      queryWords.push(word);
+  searchUrl.searchParams.set('prop', 'imageinfo');
+  searchUrl.searchParams.set('iiprop', 'url|size|mime|extmetadata');
+  searchUrl.searchParams.set('iiurlwidth', '800');
+  searchUrl.searchParams.set('format', 'json');
+
+  const response = await fetchWithDelay(searchUrl, {
+    headers: { 'User-Agent': 'InnovaredCatalogImageBot/1.0' },
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!response.ok) {
+    throw new Error(`Wikimedia Commons respondió HTTP ${response.status}.`);
+  }
+
+  const data = await response.json();
+  const pages = Object.values(data.query?.pages ?? {});
+  for (const page of pages) {
+    const imageInfo = page.imageinfo?.[0];
+    const description = imageInfo?.extmetadata?.ImageDescription?.value ?? '';
+    if (
+      !imageInfo ||
+      !candidateIsProductPhoto(imageInfo, page.title) ||
+      !relevantTerms.test(`${page.title} ${description}`)
+    ) {
+      continue;
     }
-    if (queryWords.length === 6) break;
+
+    const imageResponse = await fetchWithDelay(imageInfo.thumburl ?? imageInfo.url, {
+      headers: { 'User-Agent': 'InnovaredCatalogImageBot/1.0' },
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!imageResponse.ok) continue;
+
+    const imageBuffer = Buffer.from(await imageResponse.arrayBuffer());
+    if (imageBuffer.length === 0 || imageBuffer.length > maxImageBytes) continue;
+
+    try {
+      const metadata = await sharp(imageBuffer, { failOn: 'error' }).metadata();
+      if ((metadata.width ?? 0) < 250 || (metadata.height ?? 0) < 250) continue;
+      return { buffer: await resizeProductImage(imageBuffer), extension: '.webp' };
+    } catch {
+      continue;
+    }
   }
-  const query = queryWords.join(' ').trim() || product.name.trim();
+
+  return null;
+}
+
+async function findImage(product) {
+  const normalizedName = normalizeSearchText(`${product.name} ${product.model ?? ''}`);
+  const words = normalizedName.match(/[\p{L}\p{N}.-]+/gu) ?? [];
+  const lowerWords = words.map((word) => word.toLocaleLowerCase());
+  const isHardDrive = lowerWords.includes('hdd');
+  const isMemoryCard = /\b(micro\s*sd|microsd|sdxc)\b/i.test(normalizedName);
+  const brand = lowerWords.includes('western') && lowerWords.includes('digital')
+    ? 'Western Digital'
+    : '';
+  const capacityIndex = words.findIndex((word) => /^\d+(?:\.\d+)?(?:tb|gb)$/i.test(word));
+  const capacity = capacityIndex >= 0 ? words[capacityIndex] : '';
+  const excludedWords = new Set([
+    'hdd', 'hard', 'drive', 'western', 'digital', 'intel', 'amd', 'lga', 'compatible',
+    'pulgadas', 'pulgada',
+  ]);
+  const descriptors = words.filter((word, index) =>
+    !excludedWords.has(lowerWords[index]) &&
+    !/^\d+(?:\.\d+)?(?:tb|gb)$/i.test(word) &&
+    !/^\d+(?:\.\d+)?$/.test(word),
+  );
+  const technicalContext = isHardDrive ? 'HDD' : '';
+  const queryWords = [...new Set([brand, ...descriptors, capacity, technicalContext].filter(Boolean))];
+  const query = queryWords.join(' ').trim() || normalizedName;
+  if (isHardDrive) {
+    console.log(`  Consulta de HDD con licencia reutilizable: ${query}`);
+    return (
+      (await findReusableCommonsImage('File:HDD Internal.jpg')) ??
+      (await findReusableCommonsImage(`${query} hard disk drive`)) ??
+      (await findReusableCommonsImage('hard disk drive'))
+    );
+  }
+  if (isMemoryCard) {
+    console.log(`  Consulta de microSD con licencia reutilizable: ${query}`);
+    return findReusableCommonsImage(
+      'File:SanDisk Ultra 32GB MicroSD card with Adapter - 2015.jpg',
+      /\b(microsd|micro\s*sd|memory card)\b/i,
+    );
+  }
+
+  console.log(`  Consulta Bing: ${query}`);
   const searchUrl = new URL('https://www.bing.com/images/search');
   searchUrl.searchParams.set('q', query);
   const browserUserAgent =
