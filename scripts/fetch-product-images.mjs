@@ -1,359 +1,178 @@
-import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+// node scripts/fetch-product-images.mjs [--limit=N] [--query="texto"] [--reset-match="texto"] [--dry-run] [--set=ID=URL]
+import fs from 'node:fs/promises';
+import sharp from 'sharp';
+import * as lib from './lib/catalog.mjs';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const catalogPath = path.join(root, 'src', 'data', 'catalogSourceEntries.ts');
-const imageDirectory = path.join(root, 'public', 'images', 'catalog');
-const apiUrl = 'https://commons.wikimedia.org/w/api.php';
-const productDelayMinimum = 1500;
-const productDelayMaximum = 3000;
-const checkpointSize = 15;
-const maxImageBytes = 15 * 1024 * 1024;
-const excludedTerms = /\b(logo|banner|watermark|wordmark|icon|flag)\b/i;
-const reusableLicense = /\b(CC0|public domain)\b/i;
-let lastRequestCompletedAt = 0;
+const flag = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
+const DRY = process.argv.includes('--dry-run');
 
-function getArgument(name) {
-  const prefix = `${name}=`;
-  const argument = process.argv.find((value) => value.startsWith(prefix));
-  if (argument) return argument.slice(prefix.length).trim();
+const BRANDS = ['western digital', 'seagate', 'toshiba', 'kingston', 'adata', 'crucial', 'sandisk', 'samsung', 'genius', 'logitech', 'tp-link', 'd-link', 'mikrotik', 'ubiquiti', 'tenda', 'mercusys', 'hikvision', 'dahua', 'epson', 'canon', 'brother', 'hp', 'dell', 'lenovo', 'asus', 'acer', 'msi', 'gigabyte', 'intel', 'amd', 'xtech', 'klipxtreme', 'forza', 'nexxt', 'apc', 'cdp', 'redragon', 'corsair', 'cooler master', 'thermaltake'];
+const BLOCKED = /anime|manga|wallpaper|fan-?art|cosplay|pinterest|deviantart|wikimedia|wikipedia|fandom|youtube|tiktok|facebook|instagram|clip-?art|shutterstock|freepik|vecteezy|zerochan/;
+const ACCESSORIES = ['cable', 'funda', 'estuche', 'case', 'cover', 'repuesto', 'adaptador', 'soporte', 'manual'];
+const SERIES = ['purple', 'red', 'blue', 'black', 'gold', 'skyhawk', 'barracuda', 'ironwolf'];
+const STOP = new Set(['para', 'con', 'de', 'del', 'el', 'la', 'y', 'negro', 'blanco', 'color', 'the', 'for']);
 
-  const index = process.argv.indexOf(name);
-  return index >= 0 ? process.argv[index + 1]?.trim() ?? '' : '';
+const norm = (s = '') => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+  .replace(/\bw\/d\b|\bwd\b/g, 'western digital').replace(/\s+/g, ' ').trim();
+const compact = (s) => norm(s).replace(/[^a-z0-9]/g, '');
+const words = (s) => norm(s).split(/[^a-z0-9.]+/).filter((w) => w.length > 1 && !STOP.has(w));
+const hasWord = (text, w) => new RegExp(`(?<![a-z0-9])${w}(?![a-z0-9])`).test(text);
+
+function profile(p) {
+  const name = norm(p.name);
+  const model = compact(p.model);
+  return {
+    name,
+    brand: BRANDS.find((b) => hasWord(name, b)),
+    // Un modelo sirve como prueba solo si parece un código (letras y números, o 5+ caracteres).
+    code: model.length >= 4 && ((/\d/.test(model) && /[a-z]/.test(model)) || model.length >= 5) && !/^\d+(tb|gb|cm|mm|w|va)$/.test(model) ? model : null,
+    specs: [...name.matchAll(/(?<![\d.])(\d+(?:\.\d+)?)\s?(tb|gb|va|cm)(?![a-z])/g)].map((m) => [m[1], m[2]]),
+    series: SERIES.filter((s) => hasWord(name, s) && /hdd|disco|western|seagate/.test(name)),
+    tokens: words(p.name),
+  };
 }
 
-const limitArgument = getArgument('--limit');
-const limit = limitArgument ? Number(limitArgument) : Infinity;
-const queryFilter = getArgument('--query');
-const resetMatch = getArgument('--reset-match');
-
-if (process.argv.some((argument) => argument === '--limit' || argument.startsWith('--limit=')) &&
-  (!Number.isInteger(limit) || limit < 1)) {
-  throw new Error('El parámetro --limit debe ser un entero positivo.');
-}
-if (process.argv.some((argument) => argument === '--query' || argument.startsWith('--query=')) && !queryFilter) {
-  throw new Error('El parámetro --query requiere un texto para filtrar los productos.');
-}
-if (process.argv.some((argument) => argument === '--reset-match' || argument.startsWith('--reset-match=')) && !resetMatch) {
-  throw new Error('El parámetro --reset-match requiere una palabra para filtrar los productos.');
-}
-
-let sharp = null;
-try {
-  const sharpModule = await import('sharp');
-  sharp = sharpModule.default;
-} catch (error) {
-  if (!['ERR_MODULE_NOT_FOUND', 'ERR_DLOPEN_FAILED'].includes(error?.code)) {
-    throw error;
-  }
-  console.warn('sharp no está disponible; solo se guardarán miniaturas JPEG como .jpg.');
+function score(info, c) {
+  const title = norm(c.title);
+  const all = norm(`${c.title} ${decodeURIComponent(c.page.replace(/%(?![0-9a-f]{2})/gi, '%25'))} ${c.url}`);
+  if (BLOCKED.test(all)) return null;
+  if (ACCESSORIES.some((a) => hasWord(title, a) && !hasWord(info.name, a))) return null;
+  if (info.series.some((s) => !hasWord(all, s))) return null;
+  if (info.specs.some(([n, u]) => !new RegExp(`(?<![\\d.])${n.replace('.', '\\.')}[\\s_-]?${u}(?![a-z])`).test(all))) return null;
+  const overlap = info.tokens.filter((t) => all.includes(t)).length / (info.tokens.length || 1);
+  const hasCode = info.code && compact(all).includes(info.code);
+  const hasBrand = info.brand && all.includes(info.brand);
+  // Con código de modelo se exige el código; sin él, marca (si se conoce) y alta coincidencia.
+  if (info.code ? !hasCode : (info.brand && !hasBrand) || overlap < 0.6) return null;
+  const store = /amazon|mercadolibre|mlstatic|newegg|bhphotovideo|tienda|store|shop/.test(all);
+  return overlap * 5 + (hasCode ? 5 : 0) + (hasBrand ? 2 : 0) + (store ? 1 : 0);
 }
 
-const source = await readFile(catalogPath, 'utf8');
-const lines = source.split(/\r?\n/);
-const products = [];
+const HEADERS = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130 Safari/537.36', 'accept-language': 'es-EC,es;q=0.9,en;q=0.8' };
+const get = (url) => fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(12000) });
+const decode = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
-for (let index = 0; index < lines.length; index += 1) {
-  const match = lines[index].match(/^(\s*)(\{.*\})(,?)\s*$/);
-  if (!match) continue;
-
-  let entry;
-  try {
-    entry = JSON.parse(match[2]);
-  } catch {
-    continue;
-  }
-
-  if (typeof entry.id !== 'string' || typeof entry.name !== 'string') continue;
-  products.push({ entry, index, match });
-}
-
-function normalizeSearchText(value) {
-  return value
-    .replace(/\bW\s*\/\s*D\b/gi, 'Western Digital')
-    .replace(/\bT\s*\/\s*C\b/gi, 'Tipo C')
-    .replace(/\b24\s*\/\s*7\b/gi, ' ')
-    .replace(/\b\d+(?:[.,]\d+)?\s*["“”]/g, ' ')
-    .replace(/[+/]/g, ' ')
-    .replace(/[^\p{L}\p{N}.-]+/gu, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function matchesFilter(entry, filter) {
-  if (!filter) return true;
-  const normalizedFilter = normalizeSearchText(filter).toLocaleLowerCase();
-  const normalizedProduct = normalizeSearchText(`${entry.name} ${entry.model ?? ''} ${entry.id}`).toLocaleLowerCase();
-  return normalizedProduct.includes(normalizedFilter);
-}
-
-const hasProductFilter = Boolean(queryFilter || resetMatch);
-const pendingProducts = products
-  .filter(({ entry }) =>
-    hasProductFilter
-      ? matchesFilter(entry, queryFilter) && matchesFilter(entry, resetMatch)
-      : entry.image == null,
-  )
-  .sort((left, right) => Number(right.entry.model !== null) - Number(left.entry.model !== null))
-  .slice(0, limit);
-
-if (pendingProducts.length === 0) {
-  console.log('No hay productos que coincidan con los filtros pendientes.');
-  process.exit(0);
-}
-
-await mkdir(imageDirectory, { recursive: true });
-
-function sleep(milliseconds) {
-  return new Promise((resolve) => setTimeout(resolve, milliseconds));
-}
-
-async function fetchWithDelay(url, options) {
-  if (lastRequestCompletedAt > 0) {
-    const delay =
-      productDelayMinimum +
-      Math.floor(Math.random() * (productDelayMaximum - productDelayMinimum + 1));
-    await sleep(Math.max(0, lastRequestCompletedAt + delay - Date.now()));
-  }
-
-  try {
-    return await fetch(url, options);
-  } finally {
-    lastRequestCompletedAt = Date.now();
-  }
-}
-
-function hasReusableLicense(metadata) {
-  const license = metadata?.LicenseShortName?.value ?? '';
-  return reusableLicense.test(license);
-}
-
-function candidateIsProductPhoto(imageInfo, title) {
-  const width = imageInfo.width ?? 0;
-  const height = imageInfo.height ?? 0;
-  const ratio = width / height;
-  const metadata = imageInfo.extmetadata ?? {};
-  const description = metadata.ImageDescription?.value ?? '';
-  const mime = imageInfo.mime ?? '';
-
-  return (
-    mime.startsWith('image/') &&
-    !mime.includes('svg') &&
-    !excludedTerms.test(`${title} ${description}`) &&
-    hasReusableLicense(metadata) &&
-    width >= 160 &&
-    height >= 120 &&
-    ratio >= 0.4 &&
-    ratio <= 2
-  );
-}
-
-async function resizeProductImage(imageBuffer) {
-  const image = sharp(imageBuffer, { failOn: 'error' });
-  try {
-    return await image
-      .clone()
-      .rotate()
-      .trim({ threshold: 15 })
-      .resize({ width: 600, height: 600, fit: 'inside', withoutEnlargement: true })
-      .webp({ quality: 82 })
-      .toBuffer();
-  } catch (error) {
-    console.warn(`No se pudo recortar la imagen; se usará la original: ${error.message}`);
-    return await image
-      .rotate()
-      .resize({ width: 600, height: 600, fit: 'inside', withoutEnlargement: true })
-      .webp({ quality: 82 })
-      .toBuffer();
-  }
-}
-
-async function findReusableCommonsImage(searchTerm, relevantTerms = /\b(hard disk|hard drive|disk drive|hdd)\b/i) {
-  const searchUrl = new URL(apiUrl);
-  searchUrl.searchParams.set('action', 'query');
-  if (searchTerm.startsWith('File:')) {
-    searchUrl.searchParams.set('titles', searchTerm);
-  } else {
-    searchUrl.searchParams.set('generator', 'search');
-    searchUrl.searchParams.set('gsrsearch', searchTerm);
-    searchUrl.searchParams.set('gsrnamespace', '6');
-    searchUrl.searchParams.set('gsrlimit', '20');
-  }
-  searchUrl.searchParams.set('prop', 'imageinfo');
-  searchUrl.searchParams.set('iiprop', 'url|size|mime|extmetadata');
-  searchUrl.searchParams.set('iiurlwidth', '800');
-  searchUrl.searchParams.set('format', 'json');
-
-  const response = await fetchWithDelay(searchUrl, {
-    headers: { 'User-Agent': 'InnovaredCatalogImageBot/1.0' },
-    signal: AbortSignal.timeout(20000),
-  });
-  if (!response.ok) {
-    throw new Error(`Wikimedia Commons respondió HTTP ${response.status}.`);
-  }
-
-  const data = await response.json();
-  const pages = Object.values(data.query?.pages ?? {});
-  for (const page of pages) {
-    const imageInfo = page.imageinfo?.[0];
-    const description = imageInfo?.extmetadata?.ImageDescription?.value ?? '';
-    if (
-      !imageInfo ||
-      !candidateIsProductPhoto(imageInfo, page.title) ||
-      !relevantTerms.test(`${page.title} ${description}`)
-    ) {
-      continue;
-    }
-
-    const imageResponse = await fetchWithDelay(imageInfo.thumburl ?? imageInfo.url, {
-      headers: { 'User-Agent': 'InnovaredCatalogImageBot/1.0' },
-      signal: AbortSignal.timeout(20000),
-    });
-    if (!imageResponse.ok) continue;
-
-    const imageBuffer = Buffer.from(await imageResponse.arrayBuffer());
-    if (imageBuffer.length === 0 || imageBuffer.length > maxImageBytes) continue;
-
+let emptyPages = 0;
+async function search(query) {
+  const res = await get(`https://www.bing.com/images/search?q=${encodeURIComponent(query)}&adlt=strict&form=HDRSC2`);
+  if (!res.ok) throw new Error('Bing respondió ' + res.status);
+  const found = [];
+  for (const [, raw] of (await res.text()).matchAll(/\sm="(\{&quot;[^"]*)"/g)) {
     try {
-      const metadata = await sharp(imageBuffer, { failOn: 'error' }).metadata();
-      if ((metadata.width ?? 0) < 250 || (metadata.height ?? 0) < 250) continue;
-      return { buffer: await resizeProductImage(imageBuffer), extension: '.webp' };
-    } catch {
-      continue;
+      const m = JSON.parse(decode(raw));
+      if (m.murl) found.push({ url: m.murl, page: m.purl ?? '', title: m.t ?? '' });
+    } catch {}
+  }
+  emptyPages = found.length ? 0 : emptyPages + 1;
+  if (emptyPages >= 8) throw new Error('STOP: 8 búsquedas sin resultados. Bing te bloqueó o cambió su HTML.');
+  return found;
+}
+
+async function download(url, seen) {
+  const res = await get(url);
+  if (!res.ok || !res.headers.get('content-type')?.startsWith('image/')) return null;
+  const input = Buffer.from(await res.arrayBuffer());
+  if (input.length > 10e6) return null;
+  const trimmed = await sharp(input).rotate().flatten({ background: '#fff' }).trim({ threshold: 15 }).toBuffer();
+  const { width, height } = await sharp(trimmed).metadata();
+  if (Math.max(width, height) < 300 || width / height > 2.5 || width / height < 0.4) return null;
+  const webp = await sharp(trimmed).resize(600, 600, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
+  const print = await lib.fingerprint(webp);
+  return seen.some((s) => lib.similar(s, print)) ? null : { webp, print };
+}
+
+async function findImage(p, seen, rejectedUrls) {
+  const info = profile(p);
+  const base = [info.brand, p.model].filter(Boolean).join(' ');
+  const queries = [...new Set([
+    info.code && `"${p.model}" ${info.brand ?? ''} ${info.series.join(' ')} ${info.specs.map((s) => s.join('')).join(' ')}`,
+    `${norm(p.name)} ${info.code ? p.model : ''} producto`,
+    `${base} ${norm(p.category)} tienda`,
+  ].filter(Boolean))];
+  for (const q of queries) {
+    const ranked = (await search(q))
+      .filter((c) => !rejectedUrls.has(c.url))
+      .map((c) => ({ ...c, score: score(info, c) }))
+      .filter((c) => c.score !== null)
+      .sort((a, b) => b.score - a.score);
+    for (const c of ranked.slice(0, 6)) {
+      try {
+        const img = await download(c.url, seen);
+        if (img) return { ...c, ...img };
+      } catch {}
     }
   }
-
   return null;
 }
 
-async function findImage(product) {
-  const normalizedName = normalizeSearchText(`${product.name} ${product.model ?? ''}`);
-  const words = normalizedName.match(/[\p{L}\p{N}.-]+/gu) ?? [];
-  const lowerWords = words.map((word) => word.toLocaleLowerCase());
-  const isHardDrive = lowerWords.includes('hdd');
-  const isMemoryCard = /\b(micro\s*sd|microsd|sdxc)\b/i.test(normalizedName);
-  const brand = lowerWords.includes('western') && lowerWords.includes('digital')
-    ? 'Western Digital'
-    : '';
-  const capacityIndex = words.findIndex((word) => /^\d+(?:\.\d+)?(?:tb|gb)$/i.test(word));
-  const capacity = capacityIndex >= 0 ? words[capacityIndex] : '';
-  const excludedWords = new Set([
-    'hdd', 'hard', 'drive', 'western', 'digital', 'intel', 'amd', 'lga', 'compatible',
-    'pulgadas', 'pulgada',
-  ]);
-  const descriptors = words.filter((word, index) =>
-    !excludedWords.has(lowerWords[index]) &&
-    !/^\d+(?:\.\d+)?(?:tb|gb)$/i.test(word) &&
-    !/^\d+(?:\.\d+)?$/.test(word),
-  );
-  const technicalContext = isHardDrive ? 'HDD' : '';
-  const queryWords = [...new Set([brand, ...descriptors, capacity, technicalContext].filter(Boolean))];
-  const query = queryWords.join(' ').trim() || normalizedName;
-  if (isHardDrive) {
-    console.log(`  Consulta de HDD con licencia reutilizable: ${query}`);
-    return (
-      (await findReusableCommonsImage('File:HDD Internal.jpg')) ??
-      (await findReusableCommonsImage(`${query} hard disk drive`)) ??
-      (await findReusableCommonsImage('hard disk drive'))
-    );
-  }
-  if (isMemoryCard) {
-    console.log(`  Consulta de microSD con licencia reutilizable: ${query}`);
-    return findReusableCommonsImage(
-      'File:SanDisk Ultra 32GB MicroSD card with Adapter - 2015.jpg',
-      /\b(microsd|micro\s*sd|memory card)\b/i,
-    );
-  }
+async function main() {
+  await fs.mkdir(lib.IMG_DIR, { recursive: true });
+  let { entries } = await lib.loadCatalog();
+  const manifest = await lib.loadManifest();
+  const rejected = await lib.loadRejected();
+  const matches = (p, text) => norm(`${p.id} ${p.name} ${p.model}`).includes(norm(text));
 
-  console.log(`  Consulta Bing: ${query}`);
-  const searchUrl = new URL('https://www.bing.com/images/search');
-  searchUrl.searchParams.set('q', query);
-  const browserUserAgent =
-    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
-  const response = await fetchWithDelay(searchUrl, {
-    headers: { 'User-Agent': browserUserAgent },
-    signal: AbortSignal.timeout(20000),
-  });
-  if (!response.ok) {
-    throw new Error(`Bing Images respondió HTTP ${response.status}.`);
-  }
-
-  const html = (await response.text())
-    .replace(/&quot;|&#34;|&#x22;/gi, '"')
-    .replace(/&amp;/gi, '&');
-  const imageUrls = new Set();
-  const imageUrlPattern = /"murl"\s*:\s*"((?:\\.|[^"\\])*)"/g;
-  for (const match of html.matchAll(imageUrlPattern)) {
-    try {
-      const imageUrl = JSON.parse(`"${match[1]}"`);
-      if (/^https?:\/\//i.test(imageUrl)) imageUrls.add(imageUrl);
-    } catch {
-      continue;
+  const reset = flag('reset-match');
+  if (reset) {
+    const changes = new Map();
+    for (const p of entries.filter((p) => p.image && matches(p, reset))) {
+      changes.set(p.id, null);
+      try { rejected.hashes.push(await lib.fingerprint(await fs.readFile(lib.imageFile(p.image)))); } catch {}
     }
+    console.log(`Reset: ${changes.size} productos`);
+    if (!DRY) { await lib.saveImages(changes); await lib.saveRejected(rejected); }
+    for (const p of entries) if (changes.has(p.id)) p.image = null;
   }
 
-  for (const imageUrl of imageUrls) {
-    const imageResponse = await fetchWithDelay(imageUrl, {
-      headers: { 'User-Agent': browserUserAgent },
-      signal: AbortSignal.timeout(20000),
-    });
-    if (!imageResponse.ok) continue;
-
-    const imageBuffer = Buffer.from(await imageResponse.arrayBuffer());
-    if (imageBuffer.length === 0 || imageBuffer.length > maxImageBytes) continue;
-
-    try {
-      const image = sharp(imageBuffer, { failOn: 'error' });
-      const metadata = await image.metadata();
-      if ((metadata.width ?? 0) < 250 || (metadata.height ?? 0) < 250) continue;
-
-      const output = await resizeProductImage(imageBuffer);
-      return { buffer: output, extension: '.webp' };
-    } catch {
-      continue;
-    }
+  const seen = [...rejected.hashes];
+  for (const p of entries.filter((p) => p.image)) {
+    try { seen.push(await lib.fingerprint(await fs.readFile(lib.imageFile(p.image)))); } catch {}
   }
 
-  return null;
-}
+  const changes = new Map();
+  const store = async (p, hit) => {
+    const image = `/images/catalog/${p.id}.webp`;
+    seen.push(hit.print);
+    changes.set(p.id, image);
+    if (DRY) return;
+    await fs.writeFile(lib.imageFile(image), hit.webp);
+    manifest[p.id] = { url: hit.url, page: hit.page, title: hit.title };
+  };
+  const flush = async () => {
+    if (!DRY) { await lib.saveImages(changes); await lib.saveManifest(manifest); }
+    changes.clear();
+  };
 
-async function saveProgress() {
-  const updatedLines = [...lines];
-  for (const { entry, index, match } of products) {
-    if (!entry.image) continue;
-    updatedLines[index] = `${match[1]}${JSON.stringify(entry)}${match[3]}`;
+  const manual = flag('set'); // asignación a mano: --set=ID=URL
+  if (manual) {
+    const at = manual.indexOf('=');
+    const p = entries.find((e) => e.id === manual.slice(0, at));
+    const url = manual.slice(at + 1);
+    const hit = p && (await download(url, [])); // manual: se permite repetir
+    if (!hit) throw new Error('ID inexistente o imagen no válida');
+    await store(p, { ...hit, url, page: '', title: 'manual' });
+    return flush();
   }
-  const temporaryPath = `${catalogPath}.tmp`;
-  await writeFile(temporaryPath, updatedLines.join('\n'), 'utf8');
-  await rename(temporaryPath, catalogPath);
-}
 
-let processed = 0;
-let assigned = 0;
-for (const product of pendingProducts) {
-  processed += 1;
-  const { entry } = product;
+  const query = flag('query');
+  const targets = entries.filter((p) => !p.image && (!query || matches(p, query)))
+    .slice(0, Number(flag('limit') ?? Infinity));
+  let ok = 0;
   try {
-    const image = await findImage(entry);
-    if (!image) {
-      console.log(`[${processed}/${pendingProducts.length}] Sin imagen reutilizable: ${entry.name}`);
-    } else {
-      const fileName = `${entry.id}${image.extension}`;
-      await writeFile(path.join(imageDirectory, fileName), image.buffer);
-      entry.image = `/images/catalog/${fileName}`;
-      assigned += 1;
-      console.log(`[${processed}/${pendingProducts.length}] Imagen asignada: ${entry.name}`);
+    for (const [i, p] of targets.entries()) {
+      try {
+        const hit = await findImage(p, seen, new Set(rejected.urls));
+        if (hit) { await store(p, hit); ok++; }
+        console.log(`[${i + 1}/${targets.length}] ${hit ? 'OK ' : '-- '}${p.name}${hit ? ' <- ' + hit.title : ''}`);
+      } catch (err) {
+        if (err.message.startsWith('STOP')) throw err;
+        console.log(`[${i + 1}/${targets.length}] ERROR ${p.name}: ${err.message}`);
+      }
+      if ((i + 1) % 15 === 0) await flush();
+      await new Promise((r) => setTimeout(r, 1200));
     }
-  } catch (error) {
-    console.error(`[${processed}/${pendingProducts.length}] Error con "${entry.name}": ${error.message}`);
-  }
-
-  if (processed % checkpointSize === 0) {
-    await saveProgress();
-    console.log(`Progreso guardado (${assigned} imágenes asignadas).`);
-  }
+  } finally { await flush(); }
+  console.log(`Encontradas ${ok} de ${targets.length}`);
 }
 
-await saveProgress();
-console.log(`Terminado: ${assigned} de ${processed} productos recibieron imagen.`);
+main().catch((err) => { console.error(err.message); process.exitCode = 1; });
