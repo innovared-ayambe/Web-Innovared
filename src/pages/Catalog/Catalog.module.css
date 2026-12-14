@@ -269,8 +269,10 @@
 .productContent {
   display: flex;
   flex: 1;
+  min-width: 0;
   flex-direction: column;
   align-items: flex-start;
+  overflow: hidden;
   padding: 1rem;
 }
 
@@ -282,11 +284,17 @@
 }
 
 .productName {
+  display: -webkit-box;
   margin: 0.7rem 0 0;
+  overflow: hidden;
+  overflow-wrap: break-word;
   color: var(--text-dark);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.4;
+  word-break: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
 .productModel {
