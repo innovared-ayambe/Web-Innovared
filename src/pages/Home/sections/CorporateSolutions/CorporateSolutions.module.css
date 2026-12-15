@@ -15,14 +15,16 @@
 .imageFrame {
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   background: var(--bg-secondary);
   box-shadow: var(--corporate-image-shadow);
+  aspect-ratio: 1 / 1.05;
 }
 
 .image {
+  display: block;
   width: 100%;
-  aspect-ratio: 1 / 1.05;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -123,9 +125,6 @@
   .imageFrame {
     max-width: 36rem;
     margin: 0 auto;
-  }
-
-  .image {
     aspect-ratio: 16 / 10;
   }
 }

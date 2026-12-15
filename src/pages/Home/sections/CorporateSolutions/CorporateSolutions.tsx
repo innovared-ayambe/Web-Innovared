@@ -65,8 +65,8 @@ export function CorporateSolutions() {
         <div className={styles.imageFrame}>
           <img
             className={styles.image}
-            src="/corporate-support.svg"
-            alt="Ilustración de infraestructura tecnológica y soporte corporativo"
+            src="/images/soluciones-corporativas.webp"
+            alt="Técnico de soporte TI revisando rack de servidores y equipos de etiquetado"
             loading="lazy"
           />
         </div>
